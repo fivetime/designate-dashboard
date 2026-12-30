@@ -25,6 +25,9 @@ METADATA_OWNER = 'network:distributed'
 INTERFACE_OWNERS = ('network:router_interface',
                     'network:router_interface_distributed',
                     'network:ha_router_replicated_interface')
+# kubezoo sets one of them on the networks of its clusters, and also keeps
+# their DNS servers: without those a cluster cannot find its own services.
+CLUSTER_DOMAINS = {'cluster.local', 'svc.cluster.local'}
 IDS = 50  # in one URL
 
 
@@ -106,6 +109,9 @@ def set_network(neutron, project_id, network_id, enabled, dns_nameservers):
     if not found:
         raise Refused(404, 'The project has no such network')
     network = found[0]
+    if network.problem == 'Kubernetes':
+        raise Refused(409, 'The DNS servers of the network are managed by a '
+                           'Kubernetes cluster')
     if enabled and network.problem:
         raise Refused(409, 'The network cannot use private DNS: ' +
                       network.problem)
@@ -163,6 +169,9 @@ class _Network:
             any(_address(metadata.get(s['id'])) in
                 [_address(a) for a in s['dns_nameservers']]
                 for s in subnets if s['id'] in metadata))
+        if not self.problem and CLUSTER_DOMAINS.intersection(
+                network.get('dns_search_domains') or ()):
+            self.problem = 'Kubernetes'
 
 
 def _read(neutron, project_id, network_id=None):

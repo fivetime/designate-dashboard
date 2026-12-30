@@ -149,6 +149,17 @@
         expect(sent).toEqual([]);
       });
 
+      it('leaves the network of a cluster to the cluster', function() {
+        list.push({id: 'n4', name: 'k8s', router_id: '', enabled: true, problem: 'Kubernetes',
+                   dns_nameservers: ['10.0.0.2']});
+        var config = run(action, zone, {networks: []});
+        expect(field(config, 'networks').titleMap.map(function(i) { return i.value; }))
+          .toEqual(['n1', 'n2']);
+        expect(JSON.stringify(config.form)).toContain('These networks cannot be changed here:');
+        expect(JSON.stringify(config.form)).toContain('k8s: managed by a Kubernetes cluster');
+        expect(sent.map(function(s) { return s[0]; })).toEqual(['n2']);
+      });
+
       it('changes only what was changed', function() {
         run(action, zone, {networks: ['n1'], dns_nameservers: ' 1.1.1.1, 8.8.8.8 '});
         expect(sent).toEqual([

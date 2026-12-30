@@ -113,7 +113,7 @@
           config.form.push(help(gettext('No network of the project can use private DNS.')));
         }
         if (others.length) {
-          config.form.push(help([gettext('These networks cannot use private DNS:')].concat(
+          config.form.push(help([gettext('These networks cannot be changed here:')].concat(
             others.map(function (network) {
               return (network.name || network.id) + ': ' + reason(network.problem);
             }))));
@@ -214,6 +214,7 @@
         MultipleSubnets: gettext('more than one subnet with DHCP for an IP version'),
         NoDHCPSubnet: gettext('no subnet with DHCP'),
         StatefulMetadataOff: gettext('DHCPv6 stateful, without a metadata address'),
+        Kubernetes: gettext('managed by a Kubernetes cluster'),
         NoMetadataAddress: gettext('no metadata address')
       }[problem] || problem;
     }

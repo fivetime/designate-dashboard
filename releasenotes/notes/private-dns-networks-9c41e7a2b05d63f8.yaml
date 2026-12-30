@@ -7,3 +7,6 @@ features:
     ``internal_dns_enabled`` of the network and ``dns_nameservers`` of its
     subnets, with the rights of the user. It needs a Neutron that has the
     field ``internal_dns_enabled``, and a backend that serves such networks.
+    A network that has ``cluster.local`` or ``svc.cluster.local`` in its
+    ``dns_search_domains`` belongs to a Kubernetes cluster, which manages
+    these fields, and cannot be changed here.

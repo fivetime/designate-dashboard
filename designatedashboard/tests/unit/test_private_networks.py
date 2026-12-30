@@ -54,11 +54,14 @@ class FakeNeutron:
         self.fail = {}      # path -> status
 
     def add(self, id, project='p', name='', router=None, dns=(),
-            internal=True, v6=False):
+            internal=True, v6=False,
+            search=None):
         self.data['networks'][id] = {
             'id': id, 'name': name, 'project_id': project, 'shared': False,
             'router:external': False, 'internal_dns_enabled': internal,
             'metadata_stateful_ipv6_address': False, 'revision_number': 1}
+        if search is not None:      # an extension
+            self.data['networks'][id]['dns_search_domains'] = search
         fixed = []
         for version, address in ((4, '10.0.0.2'), (6, 'fd00::2'))[:1 + v6]:
             sid = 's%d-%s' % (version, id)
@@ -237,6 +240,26 @@ class PrivateNetworksTest(SimpleTestCase):
             self.assertEqual(400, self._set(
                 'o', enabled=False, dns_nameservers=bad)[0], bad)
         self.assertEqual([], self.neutron.puts)
+
+    def test_network_of_a_cluster(self):
+        """Its cluster keeps the DNS servers, and needs them."""
+        for id, search in (('n1', ['cluster.local']),
+                           ('n2', ['a.org', 'svc.cluster.local'])):
+            self.neutron.add(id, dns=['10.0.0.2'], internal=False,
+                             search=search)
+        self.neutron.add('n3', dns=['10.0.0.2'], internal=False,
+                         search=['mycluster.local'])
+        self.neutron.add('n4', search=['cluster.local'], router='x')
+        self.assertEqual(
+            [('n1', True, 'Kubernetes'), ('n2', True, 'Kubernetes'),
+             ('n3', True, ''), ('n4', False, 'OtherProject')],
+            [(n['id'], n['enabled'], n['problem']) for n in self._list()])
+        for enabled in (True, False):
+            status, message = self._set('n1', enabled=enabled)
+            self.assertEqual(409, status)
+            self.assertIn('Kubernetes', message)
+        self.assertEqual([], self.neutron.puts)
+        self.assertEqual(204, self._set('n3', enabled=False)[0])
 
     def test_neutron_fails(self):
         self.neutron.add('n')
