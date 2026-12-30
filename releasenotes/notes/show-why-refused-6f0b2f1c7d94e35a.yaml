@@ -1,0 +1,9 @@
+---
+fixes:
+  - |
+    When Designate refuses to create, update or delete something, the message
+    now says why, for example ``Duplicate Zone`` or which field is wrong.
+  - |
+    A zone or record set that could not be deleted is no longer treated as
+    deleted, and a refused creation no longer causes an error in the browser
+    console.

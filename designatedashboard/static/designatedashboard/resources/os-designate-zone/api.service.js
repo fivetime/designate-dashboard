@@ -23,18 +23,20 @@
   apiService.$inject = [
     'designatedashboard.apiPassthroughUrl',
     'horizon.framework.util.http.service',
-    'horizon.framework.widgets.toast.service'
+    'horizon.framework.widgets.toast.service',
+    'designatedashboard.resources.util'
   ];
 
   /*
    * @ngdoc service
    * @param {Object} httpService
    * @param {Object} toastService
+   * @param {Object} util
    * @name apiService
    * @description Provides direct access to Designate Zone APIs.
    * @returns {Object} The service
    */
-  function apiService(apiPassthroughUrl, httpService, toastService) {
+  function apiService(apiPassthroughUrl, httpService, toastService, util) {
     var service = {
       get: get,
       list: list,
@@ -119,9 +121,7 @@
      */
     function deleteZone(id) {
       return httpService.delete(apiPassthroughUrl + 'v2/zones/' + id + '/')
-        .catch(function () {
-          toastService.add('error', gettext('Unable to delete the zone.'));
-        });
+        .catch(util.onRefused(gettext('Unable to delete the zone.')));
     }
 
     /**
@@ -136,9 +136,7 @@
      */
     function create(data) {
       return httpService.post(apiPassthroughUrl + 'v2/zones/', data)
-        .catch(function() {
-          toastService.add('error', gettext('Unable to create the zone.'));
-        });
+        .catch(util.onRefused(gettext('Unable to create the zone.')));
     }
 
     /**
@@ -161,9 +159,7 @@
         description: data.description
       };
       return httpService.patch(apiPassthroughUrl + 'v2/zones/' + id + '/', apiData)
-        .catch(function() {
-          toastService.add('error', gettext('Unable to update the zone.'));
-        });
+        .catch(util.onRefused(gettext('Unable to update the zone.')));
     }
   }
 }());

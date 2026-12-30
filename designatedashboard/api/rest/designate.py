@@ -15,7 +15,10 @@
 from designatedashboard.sdk_connection import get_sdk_connection
 from django.conf import settings
 from django.views import generic
+import functools
 import logging
+
+from openstack import exceptions
 
 from openstack_dashboard.api.rest import urls
 from openstack_dashboard.api.rest import utils as rest_utils
@@ -34,6 +37,38 @@ def _sdk_object_to_list(object):
     for item in object:
         result_list.append(item.to_dict())
     return result_list
+
+
+def _reason(error):
+    """What Designate says is wrong, for the person at the browser.
+
+    The text of the exception has the internal URL of the API, and not the
+    fields that were refused.
+    """
+    try:
+        body = error.response.json()
+        if body.get('message'):
+            return str(body['message'])
+        reasons = []
+        for item in body['errors']['errors']:
+            field = '.'.join(str(part) for part in item.get('path') or [])
+            reasons.append(
+                f"{field}: {item['message']}" if field else item['message'])
+        return '; '.join(reasons)
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return ''
+
+
+def explain_refusal(function):
+    """Answer with the reason when Designate refuses a change."""
+    @functools.wraps(function)
+    def wrapper(*args, **kwargs):
+        try:
+            return function(*args, **kwargs)
+        except exceptions.HttpException as e:
+            LOG.info('Designate refused a change: %s', e)
+            raise rest_utils.AjaxError(e.status_code or 500, _reason(e)) from e
+    return wrapper
 
 
 def create_zone(request):
@@ -91,6 +126,7 @@ class Zones(generic.View):
         return {'zones': zones}
 
     @rest_utils.ajax(data_required=True)
+    @explain_refusal
     def post(self, request):
         """Create zone."""
         return create_zone(request)
@@ -109,12 +145,14 @@ class Zone(generic.View):
         return zone.to_dict()
 
     @rest_utils.ajax(data_required=True)
+    @explain_refusal
     def patch(self, request, zone_id):
         """Edit zone."""
         kwargs = {'zone_id': zone_id}
         update_zone(request, **kwargs)
 
     @rest_utils.ajax()
+    @explain_refusal
     def delete(self, request, zone_id):
         """Delete zone."""
         conn = get_sdk_connection(request)
@@ -203,6 +241,7 @@ class RecordSets(generic.View):
         return {'recordsets': _populate_zone_id(rsets, zone_id)}
 
     @rest_utils.ajax(data_required=True)
+    @explain_refusal
     def post(self, request, zone_id):
         """Create recordset."""
         kwargs = {'zone_id': zone_id}
@@ -224,12 +263,14 @@ class RecordSet(generic.View):
         return rs_dict
 
     @rest_utils.ajax(data_required=True)
+    @explain_refusal
     def put(self, request, zone_id, rs_id):
         """Edit recordset."""
         kwargs = {'zone_id': zone_id, 'rs_id': rs_id}
         update_recordset(request, **kwargs)
 
     @rest_utils.ajax()
+    @explain_refusal
     def delete(self, request, zone_id, rs_id):
         """Delete recordset."""
         conn = get_sdk_connection(request)
@@ -282,6 +323,7 @@ class DnsFloatingIp(generic.View):
         return fip.to_dict()
 
     @rest_utils.ajax(data_required=True)
+    @explain_refusal
     def patch(self, request, fip_id):
         """Edit floatingip."""
         kwargs = {'fip_id': fip_id}

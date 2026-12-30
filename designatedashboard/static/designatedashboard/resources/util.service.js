@@ -21,17 +21,20 @@
     .factory('designatedashboard.resources.util', utilService);
 
   utilService.$inject = [
-    'horizon.framework.util.q.extensions'
+    '$q',
+    'horizon.framework.util.q.extensions',
+    'horizon.framework.widgets.toast.service'
   ];
 
-  function utilService($qExtensions) {
+  function utilService($q, $qExtensions, toastService) {
     var service = {
       notDeleted: notDeleted,
       notPending: notPending,
       getModel: getModel,
       actionMap: actionMap,
       statusMap: statusMap,
-      addTimestampIds: addTimestampIds
+      addTimestampIds: addTimestampIds,
+      onRefused: onRefused
     };
 
     return service;
@@ -101,6 +104,22 @@
         }
         item._timestampId = item[_idField] + timestamp;
       });
+    }
+
+    /*
+     * For the 'catch' of a call that changes something. Shows the message with the
+     * reason, and the call stays failed: otherwise callers go on as if it had worked.
+     *
+     * @param message {string} - What did not work, a whole sentence.
+     */
+    function onRefused(message) {
+      return function (error) {
+        var reason = error && error.data;
+        // A proxy answers with a page of its own
+        var known = angular.isString(reason) && reason !== '' && reason.indexOf('<') !== 0;
+        toastService.add('error', known ? message + ' ' + reason : message);
+        return $q.reject(error);
+      };
     }
   }
 }());

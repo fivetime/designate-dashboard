@@ -24,18 +24,20 @@
     '$q',
     'designatedashboard.apiPassthroughUrl',
     'horizon.framework.util.http.service',
-    'horizon.framework.widgets.toast.service'
+    'horizon.framework.widgets.toast.service',
+    'designatedashboard.resources.util'
   ];
 
   /*
    * @ngdoc service
    * @param {Object} httpService
    * @param {Object} toastService
+   * @param {Object} util
    * @name apiService
    * @description Provides direct access to Designate Record Set APIs.
    * @returns {Object} The service
    */
-  function apiService($q, apiPassthroughUrl, httpService, toastService) {
+  function apiService($q, apiPassthroughUrl, httpService, toastService, util) {
     var service = {
       get: get,
       list: list,
@@ -109,16 +111,12 @@
     function deleteRecordSet(zoneId, recordSetId) {
       return httpService.delete(
           apiPassthroughUrl + 'v2/zones/' + zoneId + '/recordsets/' + recordSetId + '/')
-        .catch(function () {
-          toastService.add('error', gettext('Unable to delete the record set.'));
-        });
+        .catch(util.onRefused(gettext('Unable to delete the record set.')));
     }
 
     function create(zoneId, data) {
       return httpService.post(apiPassthroughUrl + 'v2/zones/' + zoneId + '/recordsets/', data)
-        .catch(function () {
-          toastService.add('error', gettext('Unable to create the record set.'));
-        });
+        .catch(util.onRefused(gettext('Unable to create the record set.')));
     }
 
     function update(zoneId, recordSetId, data) {
@@ -131,9 +129,7 @@
       };
       return httpService.put(
           apiPassthroughUrl + 'v2/zones/' + zoneId + '/recordsets/' + recordSetId + '/', apiData)
-        .catch(function () {
-          toastService.add('error', gettext('Unable to update the record set.'));
-        });
+        .catch(util.onRefused(gettext('Unable to update the record set.')));
     }
   }
 }());

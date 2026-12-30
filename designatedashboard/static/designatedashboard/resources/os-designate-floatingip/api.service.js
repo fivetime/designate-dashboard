@@ -23,18 +23,20 @@
   apiService.$inject = [
     'designatedashboard.apiPassthroughUrl',
     'horizon.framework.util.http.service',
-    'horizon.framework.widgets.toast.service'
+    'horizon.framework.widgets.toast.service',
+    'designatedashboard.resources.util'
   ];
 
   /*
    * @ngdoc service
    * @param {Object} httpService
    * @param {Object} toastService
+   * @param {Object} util
    * @name apiService
    * @description Provides direct access to Designate Floating IP APIs.
    * @returns {Object} The service
    */
-  function apiService(apiPassthroughUrl, httpService, toastService) {
+  function apiService(apiPassthroughUrl, httpService, toastService, util) {
     var service = {
       list: list,
       get: get,
@@ -99,9 +101,7 @@
       };
       return httpService.patch(
           apiPassthroughUrl + 'v2/reverse/floatingips/' + floatingIpID + '/', apiData)
-        .catch(function () {
-          toastService.add('error', gettext('Unable to set the floating IP PTR record.'));
-        });
+        .catch(util.onRefused(gettext('Unable to set the floating IP PTR record.')));
     }
 
     /**
