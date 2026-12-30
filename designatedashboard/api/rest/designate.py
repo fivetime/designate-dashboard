@@ -143,10 +143,11 @@ class Zone(generic.View):
     url_regex = r'dns/v2/zones/(?P<zone_id>[^/]+)/$'
 
     @rest_utils.ajax()
+    @explain_refusal
     def get(self, request, zone_id):
         """Get zone."""
         conn = get_sdk_connection(request)
-        zone = conn.dns.find_zone(zone_id)
+        zone = conn.dns.get_zone(zone_id)
         return zone.to_dict()
 
     @rest_utils.ajax(data_required=True)
@@ -161,7 +162,7 @@ class Zone(generic.View):
     def delete(self, request, zone_id):
         """Delete zone."""
         conn = get_sdk_connection(request)
-        conn.dns.delete_zone(zone_id, ignore_missing=True)
+        conn.dns.delete_zone(zone_id, ignore_missing=False)
 
 
 @urls.register
@@ -315,7 +316,7 @@ class RecordSet(generic.View):
     def delete(self, request, zone_id, rs_id):
         """Delete recordset."""
         conn = get_sdk_connection(request)
-        conn.dns.delete_recordset(rs_id, zone_id, ignore_missing=True)
+        conn.dns.delete_recordset(rs_id, zone_id, ignore_missing=False)
 
 
 @urls.register

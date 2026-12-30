@@ -1,0 +1,6 @@
+---
+fixes:
+  - |
+    Deleting a zone or a record set that no longer exists is now shown as an
+    error. It was reported as a success. Reading a zone that no longer exists
+    answers 404 instead of 500.

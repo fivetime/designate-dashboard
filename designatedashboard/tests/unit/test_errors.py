@@ -108,3 +108,25 @@ class ErrorsTest(SimpleTestCase):
                 call.side_effect = error
                 self.assertEqual((403, 'Not yours'),
                                  self._call(view, method, data, **kwargs))
+
+    def test_what_is_gone(self):
+        """Deleted in another tab: that is an error, and not a success."""
+        gone = refusal(404, {'code': 404, 'type': 'zone_not_found',
+                             'message': 'Could not find Zone'})
+
+        def delete(*args, ignore_missing=True):
+            if not ignore_missing:
+                raise gone
+
+        self.dns.delete_zone.side_effect = delete
+        self.dns.delete_recordset.side_effect = delete
+        self.dns.get_zone.side_effect = gone
+        self.dns.find_zone.return_value = None
+        for view, method, kwargs in (
+                (designate.Zone, 'get', {'zone_id': 'z'}),
+                (designate.Zone, 'delete', {'zone_id': 'z'}),
+                (designate.RecordSet, 'delete',
+                 {'zone_id': 'z', 'rs_id': 'r'})):
+            with self.subTest(view=view.__name__, method=method):
+                self.assertEqual((404, 'Could not find Zone'),
+                                 self._call(view, method, **kwargs))
