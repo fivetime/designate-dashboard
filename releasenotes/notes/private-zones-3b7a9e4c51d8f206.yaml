@@ -1,0 +1,8 @@
+---
+features:
+  - |
+    With the new setting ``DESIGNATE_PRIVATE_ZONES``, users can choose when
+    they create a zone whether it is public or private, and limit a private
+    zone to one router of the project. The list and the details of zones show
+    who sees a zone, so that private zones with the same name can be told
+    apart. This needs a Designate with private pools. It is off by default.

@@ -22,12 +22,14 @@
 
   controller.$inject = [
     'designatedashboard.resources.os-designate-zone.resourceType',
+    'designatedashboard.resources.os-designate-zone.scope',
     'horizon.framework.conf.resource-type-registry.service',
     '$scope'
   ];
 
   function controller(
     resourceTypeCode,
+    zoneScope,
     registry,
     $scope
   ) {
@@ -40,6 +42,8 @@
 
     function onGetResponse(response) {
       ctrl.item = response.data;
+      // Reads the attributes, so before they become text.
+      zoneScope.describe([ctrl.item]);
 
       var attr = '';
       var keys = Object.keys(response.data.attributes);

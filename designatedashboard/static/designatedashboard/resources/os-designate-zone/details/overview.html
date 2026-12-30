@@ -17,6 +17,15 @@
       <h3 translate>Attributes</h3>
       <hr>
       <hz-resource-property-list
+          ng-if="ctrl.item.scope"
+          resource-type-name="OS::Designate::Zone"
+          item="ctrl.item"
+          cls="dl-horizontal"
+          property-groups="[
+            ['scope']
+          ]">
+      </hz-resource-property-list>
+      <hz-resource-property-list
           ng-if="ctrl.item"
           resource-type-name="OS::Designate::Zone"
           item="ctrl.item"

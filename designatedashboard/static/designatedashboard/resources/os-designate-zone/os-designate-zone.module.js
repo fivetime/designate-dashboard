@@ -50,6 +50,7 @@
     'horizon.framework.conf.resource-type-registry.service',
     'designatedashboard.resources.os-designate-zone.api',
     'designatedashboard.resources.os-designate-zone.resourceType',
+    'designatedashboard.resources.os-designate-zone.scope',
     'designatedashboard.resources.util'
   ];
 
@@ -57,6 +58,7 @@
                registry,
                zoneApi,
                resourceTypeString,
+               zoneScope,
                util) {
     var resourceType = registry.getResourceType(resourceTypeString);
     resourceType
@@ -101,6 +103,9 @@
       .setProperty('project_id', {
         label: gettext('Project ID')
       })
+      .setProperty('scope', {
+        label: gettext('Visibility')
+      })
       .setProperty('serial', {
         label: gettext('Serial'),
         filters: ['noValue']
@@ -139,7 +144,8 @@
         priority: 1,
         sortDefault: true,
         template: '<a ng-href="{$ \'' + detailRoute +
-                  'OS::Designate::Zone/\' + item.id $}">{$ item.name $}</a>'
+                  'OS::Designate::Zone/\' + item.id $}">{$ item.name $}</a>' +
+                  '<div class="text-muted" ng-if="item.scope">{$ item.scope $}</div>'
       })
       .append({
         id: 'type',
@@ -200,7 +206,9 @@
 
         util.addTimestampIds(response.data.items, 'id', 'updated_at');
 
-        return response;
+        return zoneScope.describe(response.data.items).then(function () {
+          return response;
+        });
       });
     }
   }

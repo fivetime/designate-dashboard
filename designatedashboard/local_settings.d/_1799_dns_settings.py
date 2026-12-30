@@ -21,3 +21,8 @@ settings.POLICY_FILES.update({
 settings.DEFAULT_POLICY_FILES.update({
     'dns': 'default_policies/designate.yaml'
 })
+
+# Offer private zones, for the whole project or for one router, when a zone is
+# created. Designate must have a private pool (see private_pool_ids in
+# designate.conf) whose zones have the attribute visibility:private.
+# DESIGNATE_PRIVATE_ZONES = False

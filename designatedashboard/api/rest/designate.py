@@ -13,6 +13,7 @@
 # limitations under the License.
 
 from designatedashboard.sdk_connection import get_sdk_connection
+from django.conf import settings
 from django.views import generic
 import logging
 
@@ -118,6 +119,27 @@ class Zone(generic.View):
         """Delete zone."""
         conn = get_sdk_connection(request)
         conn.dns.delete_zone(zone_id, ignore_missing=True)
+
+
+@urls.register
+class ZoneScopes(generic.View):
+    """API for what a private zone of the current project can be limited to."""
+    url_regex = r'dns/v2/zone-scopes/$'
+
+    @rest_utils.ajax()
+    def get(self, request):
+        """Tell whether private zones are offered, and list the routers."""
+        if not getattr(settings, 'DESIGNATE_PRIVATE_ZONES', False):
+            return {'enabled': False, 'routers': []}
+        conn = get_sdk_connection(request)
+        project_id = request.user.project_id
+        # Filter again: a router that belongs to another project cannot be
+        # used, whoever is asking.
+        routers = [{'id': router.id, 'name': router.name or ''}
+                   for router in conn.network.routers(project_id=project_id)
+                   if router.project_id == project_id]
+        routers.sort(key=lambda router: (router['name'], router['id']))
+        return {'enabled': True, 'routers': routers}
 
 
 def create_recordset(request, **kwargs):

@@ -40,7 +40,8 @@
       list: list,
       deleteZone: deleteZone,
       create: create,
-      update: update
+      update: update,
+      getScopes: getScopes
     };
 
     return service;
@@ -90,6 +91,22 @@
       return httpService.get(apiPassthroughUrl + 'v2/zones/' + id + '/')
         .catch(function () {
           toastService.add('error', gettext('Unable to retrieve the zone.'));
+        });
+    }
+
+    /**
+     * @name getScopes
+     * @description
+     * Tell whether private zones are offered, and which routers one can be
+     * limited to. The caller goes on without them on an error.
+     *
+     * @returns {Object} The result of the API call
+     */
+    function getScopes() {
+      return httpService.get(apiPassthroughUrl + 'v2/zone-scopes/')
+        .catch(function (error) {
+          toastService.add('warning', gettext('Unable to retrieve the routers for private zones.'));
+          throw error;
         });
     }
 

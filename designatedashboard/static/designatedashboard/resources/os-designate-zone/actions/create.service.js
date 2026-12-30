@@ -27,6 +27,7 @@
     'designatedashboard.resources.os-designate-zone.actions.common-forms',
     'designatedashboard.resources.os-designate-zone.api',
     'designatedashboard.resources.os-designate-zone.resourceType',
+    'designatedashboard.resources.os-designate-zone.scope',
     'horizon.app.core.openstack-service-api.policy',
     'horizon.app.core.openstack-service-api.serviceCatalog',
     'horizon.framework.widgets.form.ModalFormService',
@@ -45,6 +46,7 @@
                   forms,
                   api,
                   resourceTypeName,
+                  zoneScope,
                   policy,
                   serviceCatalog,
                   schemaFormModalService,
@@ -81,7 +83,9 @@
     function perform() {
       var formConfig = forms.getCreateFormConfig();
       formConfig.title = title;
-      return schemaFormModalService.open(formConfig).then(onSubmit, onCancel);
+      return zoneScope.addToForm(formConfig).then(function () {
+        return schemaFormModalService.open(formConfig).then(onSubmit, onCancel);
+      });
     }
 
     function onSubmit(context) {
@@ -103,6 +107,7 @@
         });
         zoneModel.attributes = attributes;
       }
+      zoneScope.toAttributes(zoneModel);
 
       waitSpinner.showModalSpinner(gettext('Creating Zone'));
 
