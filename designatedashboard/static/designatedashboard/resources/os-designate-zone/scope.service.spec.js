@@ -35,6 +35,7 @@
       spyOn(api, 'getScopes').and.callFake(function() {
         return scopes ? $q.when({data: scopes}) : $q.reject();
       });
+      spyOn(api, 'getPrivateNetworks').and.returnValue($q.when({data: {networks: []}}));
       spyOn(toast, 'add');
     }));
 

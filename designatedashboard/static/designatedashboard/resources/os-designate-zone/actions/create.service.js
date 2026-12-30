@@ -26,6 +26,7 @@
     '$q',
     'designatedashboard.resources.os-designate-zone.actions.common-forms',
     'designatedashboard.resources.os-designate-zone.api',
+    'designatedashboard.resources.os-designate-zone.networks',
     'designatedashboard.resources.os-designate-zone.resourceType',
     'designatedashboard.resources.os-designate-zone.scope',
     'horizon.app.core.openstack-service-api.policy',
@@ -45,6 +46,7 @@
   function action($q,
                   forms,
                   api,
+                  zoneNetworks,
                   resourceTypeName,
                   zoneScope,
                   policy,
@@ -84,6 +86,8 @@
       var formConfig = forms.getCreateFormConfig();
       formConfig.title = title;
       return zoneScope.addToForm(formConfig).then(function () {
+        return zoneNetworks.addToForm(formConfig);
+      }).then(function () {
         return schemaFormModalService.open(formConfig).then(onSubmit, onCancel);
       });
     }
@@ -107,11 +111,19 @@
         });
         zoneModel.attributes = attributes;
       }
+      // It reads the visibility, which the next line turns into an attribute.
+      var networks = zoneNetworks.take(zoneModel);
       zoneScope.toAttributes(zoneModel);
 
       waitSpinner.showModalSpinner(gettext('Creating Zone'));
 
-      return api.create(zoneModel).then(onSuccess, onFailure);
+      return api.create(zoneModel).then(function (response) {
+        return zoneNetworks.apply(networks.map(function (id) {
+          return {id: id, enabled: true};
+        })).then(function () {
+          return onSuccess(response);
+        });
+      }, onFailure);
     }
 
     function onCancel() {

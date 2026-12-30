@@ -12,6 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+from designatedashboard import private_dns
 from designatedashboard.sdk_connection import get_sdk_connection
 from django.conf import settings
 from django.views import generic
@@ -49,6 +50,8 @@ def _reason(error):
         body = error.response.json()
         if body.get('message'):
             return str(body['message'])
+        if body.get('NeutronError'):
+            return str(body['NeutronError']['message'])
         reasons = []
         for item in body['errors']['errors']:
             field = '.'.join(str(part) for part in item.get('path') or [])
@@ -60,13 +63,15 @@ def _reason(error):
 
 
 def explain_refusal(function):
-    """Answer with the reason when Designate refuses a change."""
+    """Answer with the reason when a service refuses something."""
     @functools.wraps(function)
     def wrapper(*args, **kwargs):
         try:
             return function(*args, **kwargs)
+        except private_dns.Refused as e:
+            raise rest_utils.AjaxError(e.status, str(e)) from e
         except exceptions.HttpException as e:
-            LOG.info('Designate refused a change: %s', e)
+            LOG.info('A request was refused: %s', e)
             raise rest_utils.AjaxError(e.status_code or 500, _reason(e)) from e
     return wrapper
 
@@ -178,6 +183,42 @@ class ZoneScopes(generic.View):
                    if router.project_id == project_id]
         routers.sort(key=lambda router: (router['name'], router['id']))
         return {'enabled': True, 'routers': routers}
+
+
+@urls.register
+class PrivateNetworks(generic.View):
+    """API for the networks of the project that can use private DNS."""
+    url_regex = r'dns/v2/private-networks/$'
+
+    @rest_utils.ajax()
+    @explain_refusal
+    def get(self, request):
+        """List the networks, and what is in the way."""
+        if not getattr(settings, 'DESIGNATE_PRIVATE_ZONES', False):
+            return {'networks': []}
+        conn = get_sdk_connection(request)
+        return {'networks': private_dns.list_networks(
+            conn.network, request.user.project_id)}
+
+
+@urls.register
+class PrivateNetwork(generic.View):
+    """API for private DNS on one network."""
+    url_regex = r'dns/v2/private-networks/(?P<network_id>[^/]+)/$'
+
+    @rest_utils.ajax(data_required=True)
+    @explain_refusal
+    def put(self, request, network_id):
+        """Turn private DNS on or off."""
+        if not getattr(settings, 'DESIGNATE_PRIVATE_ZONES', False):
+            raise private_dns.Refused(404, 'Private zones are not offered')
+        servers = request.DATA.get('dns_nameservers') or []
+        if not isinstance(servers, list):
+            raise private_dns.Refused(400, 'dns_nameservers is not a list')
+        conn = get_sdk_connection(request)
+        private_dns.set_network(conn.network, request.user.project_id,
+                                network_id, bool(request.DATA['enabled']),
+                                servers)
 
 
 def create_recordset(request, **kwargs):

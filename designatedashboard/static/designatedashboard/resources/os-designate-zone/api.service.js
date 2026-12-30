@@ -43,7 +43,9 @@
       deleteZone: deleteZone,
       create: create,
       update: update,
-      getScopes: getScopes
+      getScopes: getScopes,
+      getPrivateNetworks: getPrivateNetworks,
+      setPrivateNetwork: setPrivateNetwork
     };
 
     return service;
@@ -110,6 +112,35 @@
           toastService.add('warning', gettext('Unable to retrieve the routers for private zones.'));
           throw error;
         });
+    }
+
+    /**
+     * @name getPrivateNetworks
+     * @description
+     * List the networks of the project: whether they resolve its private
+     * zones, and if they cannot, why.
+     *
+     * @returns {Object} The result of the API call
+     */
+    function getPrivateNetworks() {
+      return httpService.get(apiPassthroughUrl + 'v2/private-networks/')
+        .catch(util.onRefused(gettext('Unable to retrieve the networks for private zones.')));
+    }
+
+    /**
+     * @name setPrivateNetwork
+     * @description
+     * Let a network resolve the private zones of the project, or not.
+     *
+     * @param {string} id - network id
+     * @param {Object} data
+     * enabled, and dns_nameservers for a network that is turned off
+     *
+     * @returns {Object} The result of the API call
+     */
+    function setPrivateNetwork(id, data) {
+      return httpService.put(apiPassthroughUrl + 'v2/private-networks/' + id + '/', data)
+        .catch(util.onRefused(gettext('Unable to change private DNS on a network.')));
     }
 
     /*

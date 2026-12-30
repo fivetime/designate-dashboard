@@ -35,6 +35,7 @@
     'designatedashboard.resources.os-designate-zone.resourceType',
     'designatedashboard.resources.os-designate-zone.actions.create',
     'designatedashboard.resources.os-designate-zone.actions.delete',
+    'designatedashboard.resources.os-designate-zone.actions.networks',
     'designatedashboard.resources.os-designate-zone.actions.update'
   ];
 
@@ -42,6 +43,7 @@
                resourceTypeString,
                createAction,
                deleteAction,
+               networksAction,
                updateAction) {
     var resourceType = registry.getResourceType(resourceTypeString);
     resourceType
@@ -61,6 +63,13 @@
         service: updateAction,
         template: {
           text: gettext('Update')
+        }
+      })
+      .append({
+        id: 'networks',
+        service: networksAction,
+        template: {
+          text: gettext('Private DNS Networks')
         }
       })
       .append({

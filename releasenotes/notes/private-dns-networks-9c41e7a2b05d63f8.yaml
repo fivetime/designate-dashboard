@@ -1,0 +1,9 @@
+---
+features:
+  - |
+    With ``DESIGNATE_PRIVATE_ZONES``, the networks that resolve the private
+    zones of a project can be turned on and off: when a private zone is
+    created, and with the action ``Private DNS Networks`` of one. This sets
+    ``internal_dns_enabled`` of the network and ``dns_nameservers`` of its
+    subnets, with the rights of the user. It needs a Neutron that has the
+    field ``internal_dns_enabled``, and a backend that serves such networks.

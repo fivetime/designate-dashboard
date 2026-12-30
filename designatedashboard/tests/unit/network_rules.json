@@ -1,0 +1,1175 @@
+[
+ {
+  "name": "two families",
+  "router": "r",
+  "reason": "Validated",
+  "addresses": [
+   "192.168.0.2",
+   "fd00::2"
+  ],
+  "routers": [
+   {
+    "id": "r",
+    "project_id": "p"
+   },
+   {
+    "id": "r2",
+    "project_id": "p"
+   }
+  ],
+  "network": {
+   "id": "n",
+   "project_id": "p",
+   "shared": false,
+   "router:external": false,
+   "internal_dns_enabled": false,
+   "metadata_stateful_ipv6_address": false
+  },
+  "subnets": [
+   {
+    "id": "n-v4",
+    "network_id": "n",
+    "ip_version": 4,
+    "cidr": "192.168.0.0/24",
+    "enable_dhcp": true,
+    "ipv6_address_mode": null,
+    "dns_nameservers": [],
+    "revision_number": 7
+   },
+   {
+    "id": "n-v6",
+    "network_id": "n",
+    "ip_version": 6,
+    "cidr": "fd00::/64",
+    "enable_dhcp": true,
+    "ipv6_address_mode": "slaac",
+    "dns_nameservers": [],
+    "revision_number": 7
+   }
+  ],
+  "ports": [
+   {
+    "network_id": "n",
+    "device_id": "ovnmeta-n",
+    "device_owner": "network:distributed",
+    "fixed_ips": [
+     {
+      "subnet_id": "n-v4",
+      "ip_address": "192.168.0.2"
+     },
+     {
+      "subnet_id": "n-v6",
+      "ip_address": "fd00::2"
+     }
+    ]
+   },
+   {
+    "network_id": "n",
+    "device_id": "r",
+    "device_owner": "network:router_interface",
+    "fixed_ips": []
+   }
+  ]
+ },
+ {
+  "name": "without a router",
+  "router": "",
+  "reason": "Validated",
+  "addresses": [
+   "192.168.0.2",
+   "fd00::2"
+  ],
+  "routers": [
+   {
+    "id": "r",
+    "project_id": "p"
+   },
+   {
+    "id": "r2",
+    "project_id": "p"
+   }
+  ],
+  "network": {
+   "id": "n",
+   "project_id": "p",
+   "shared": false,
+   "router:external": false,
+   "internal_dns_enabled": false,
+   "metadata_stateful_ipv6_address": false
+  },
+  "subnets": [
+   {
+    "id": "n-v4",
+    "network_id": "n",
+    "ip_version": 4,
+    "cidr": "192.168.0.0/24",
+    "enable_dhcp": true,
+    "ipv6_address_mode": null,
+    "dns_nameservers": [],
+    "revision_number": 7
+   },
+   {
+    "id": "n-v6",
+    "network_id": "n",
+    "ip_version": 6,
+    "cidr": "fd00::/64",
+    "enable_dhcp": true,
+    "ipv6_address_mode": "slaac",
+    "dns_nameservers": [],
+    "revision_number": 7
+   }
+  ],
+  "ports": [
+   {
+    "network_id": "n",
+    "device_id": "ovnmeta-n",
+    "device_owner": "network:distributed",
+    "fixed_ips": [
+     {
+      "subnet_id": "n-v4",
+      "ip_address": "192.168.0.2"
+     },
+     {
+      "subnet_id": "n-v6",
+      "ip_address": "fd00::2"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "one family",
+  "router": "r",
+  "reason": "Validated",
+  "addresses": [
+   "192.168.0.2"
+  ],
+  "routers": [
+   {
+    "id": "r",
+    "project_id": "p"
+   },
+   {
+    "id": "r2",
+    "project_id": "p"
+   }
+  ],
+  "network": {
+   "id": "n",
+   "project_id": "p",
+   "shared": false,
+   "router:external": false,
+   "internal_dns_enabled": false,
+   "metadata_stateful_ipv6_address": false
+  },
+  "subnets": [
+   {
+    "id": "n-v4",
+    "network_id": "n",
+    "ip_version": 4,
+    "cidr": "192.168.0.0/24",
+    "enable_dhcp": true,
+    "ipv6_address_mode": null,
+    "dns_nameservers": [],
+    "revision_number": 7
+   }
+  ],
+  "ports": [
+   {
+    "network_id": "n",
+    "device_id": "ovnmeta-n",
+    "device_owner": "network:distributed",
+    "fixed_ips": [
+     {
+      "subnet_id": "n-v4",
+      "ip_address": "192.168.0.2"
+     }
+    ]
+   },
+   {
+    "network_id": "n",
+    "device_id": "r",
+    "device_owner": "network:router_interface",
+    "fixed_ips": []
+   }
+  ]
+ },
+ {
+  "name": "two ports of one router",
+  "router": "r",
+  "reason": "Validated",
+  "addresses": [
+   "192.168.0.2",
+   "fd00::2"
+  ],
+  "routers": [
+   {
+    "id": "r",
+    "project_id": "p"
+   },
+   {
+    "id": "r2",
+    "project_id": "p"
+   }
+  ],
+  "network": {
+   "id": "n",
+   "project_id": "p",
+   "shared": false,
+   "router:external": false,
+   "internal_dns_enabled": false,
+   "metadata_stateful_ipv6_address": false
+  },
+  "subnets": [
+   {
+    "id": "n-v4",
+    "network_id": "n",
+    "ip_version": 4,
+    "cidr": "192.168.0.0/24",
+    "enable_dhcp": true,
+    "ipv6_address_mode": null,
+    "dns_nameservers": [],
+    "revision_number": 7
+   },
+   {
+    "id": "n-v6",
+    "network_id": "n",
+    "ip_version": 6,
+    "cidr": "fd00::/64",
+    "enable_dhcp": true,
+    "ipv6_address_mode": "slaac",
+    "dns_nameservers": [],
+    "revision_number": 7
+   }
+  ],
+  "ports": [
+   {
+    "network_id": "n",
+    "device_id": "ovnmeta-n",
+    "device_owner": "network:distributed",
+    "fixed_ips": [
+     {
+      "subnet_id": "n-v4",
+      "ip_address": "192.168.0.2"
+     },
+     {
+      "subnet_id": "n-v6",
+      "ip_address": "fd00::2"
+     }
+    ]
+   },
+   {
+    "network_id": "n",
+    "device_id": "r",
+    "device_owner": "network:router_interface",
+    "fixed_ips": []
+   },
+   {
+    "network_id": "n",
+    "device_id": "r",
+    "device_owner": "network:router_interface",
+    "fixed_ips": []
+   }
+  ]
+ },
+ {
+  "name": "external",
+  "router": "r",
+  "reason": "ExternalNetwork",
+  "addresses": [],
+  "routers": [
+   {
+    "id": "r",
+    "project_id": "p"
+   },
+   {
+    "id": "r2",
+    "project_id": "p"
+   }
+  ],
+  "network": {
+   "id": "n",
+   "project_id": "p",
+   "shared": false,
+   "router:external": true,
+   "internal_dns_enabled": false,
+   "metadata_stateful_ipv6_address": false
+  },
+  "subnets": [
+   {
+    "id": "n-v4",
+    "network_id": "n",
+    "ip_version": 4,
+    "cidr": "192.168.0.0/24",
+    "enable_dhcp": true,
+    "ipv6_address_mode": null,
+    "dns_nameservers": [],
+    "revision_number": 7
+   },
+   {
+    "id": "n-v6",
+    "network_id": "n",
+    "ip_version": 6,
+    "cidr": "fd00::/64",
+    "enable_dhcp": true,
+    "ipv6_address_mode": "slaac",
+    "dns_nameservers": [],
+    "revision_number": 7
+   }
+  ],
+  "ports": [
+   {
+    "network_id": "n",
+    "device_id": "ovnmeta-n",
+    "device_owner": "network:distributed",
+    "fixed_ips": [
+     {
+      "subnet_id": "n-v4",
+      "ip_address": "192.168.0.2"
+     },
+     {
+      "subnet_id": "n-v6",
+      "ip_address": "fd00::2"
+     }
+    ]
+   },
+   {
+    "network_id": "n",
+    "device_id": "r",
+    "device_owner": "network:router_interface",
+    "fixed_ips": []
+   }
+  ]
+ },
+ {
+  "name": "shared",
+  "router": "r",
+  "reason": "SharedNetwork",
+  "addresses": [],
+  "routers": [
+   {
+    "id": "r",
+    "project_id": "p"
+   },
+   {
+    "id": "r2",
+    "project_id": "p"
+   }
+  ],
+  "network": {
+   "id": "n",
+   "project_id": "p",
+   "shared": true,
+   "router:external": false,
+   "internal_dns_enabled": false,
+   "metadata_stateful_ipv6_address": false
+  },
+  "subnets": [
+   {
+    "id": "n-v4",
+    "network_id": "n",
+    "ip_version": 4,
+    "cidr": "192.168.0.0/24",
+    "enable_dhcp": true,
+    "ipv6_address_mode": null,
+    "dns_nameservers": [],
+    "revision_number": 7
+   },
+   {
+    "id": "n-v6",
+    "network_id": "n",
+    "ip_version": 6,
+    "cidr": "fd00::/64",
+    "enable_dhcp": true,
+    "ipv6_address_mode": "slaac",
+    "dns_nameservers": [],
+    "revision_number": 7
+   }
+  ],
+  "ports": [
+   {
+    "network_id": "n",
+    "device_id": "ovnmeta-n",
+    "device_owner": "network:distributed",
+    "fixed_ips": [
+     {
+      "subnet_id": "n-v4",
+      "ip_address": "192.168.0.2"
+     },
+     {
+      "subnet_id": "n-v6",
+      "ip_address": "fd00::2"
+     }
+    ]
+   },
+   {
+    "network_id": "n",
+    "device_id": "r",
+    "device_owner": "network:router_interface",
+    "fixed_ips": []
+   }
+  ]
+ },
+ {
+  "name": "internal DNS is on",
+  "router": "r",
+  "reason": "InternalDNSEnabled",
+  "addresses": [],
+  "routers": [
+   {
+    "id": "r",
+    "project_id": "p"
+   },
+   {
+    "id": "r2",
+    "project_id": "p"
+   }
+  ],
+  "network": {
+   "id": "n",
+   "project_id": "p",
+   "shared": false,
+   "router:external": false,
+   "internal_dns_enabled": true,
+   "metadata_stateful_ipv6_address": false
+  },
+  "subnets": [
+   {
+    "id": "n-v4",
+    "network_id": "n",
+    "ip_version": 4,
+    "cidr": "192.168.0.0/24",
+    "enable_dhcp": true,
+    "ipv6_address_mode": null,
+    "dns_nameservers": [],
+    "revision_number": 7
+   },
+   {
+    "id": "n-v6",
+    "network_id": "n",
+    "ip_version": 6,
+    "cidr": "fd00::/64",
+    "enable_dhcp": true,
+    "ipv6_address_mode": "slaac",
+    "dns_nameservers": [],
+    "revision_number": 7
+   }
+  ],
+  "ports": [
+   {
+    "network_id": "n",
+    "device_id": "ovnmeta-n",
+    "device_owner": "network:distributed",
+    "fixed_ips": [
+     {
+      "subnet_id": "n-v4",
+      "ip_address": "192.168.0.2"
+     },
+     {
+      "subnet_id": "n-v6",
+      "ip_address": "fd00::2"
+     }
+    ]
+   },
+   {
+    "network_id": "n",
+    "device_id": "r",
+    "device_owner": "network:router_interface",
+    "fixed_ips": []
+   }
+  ]
+ },
+ {
+  "name": "a Neutron without the option",
+  "router": "r",
+  "reason": "OptionMissing",
+  "addresses": [],
+  "routers": [
+   {
+    "id": "r",
+    "project_id": "p"
+   },
+   {
+    "id": "r2",
+    "project_id": "p"
+   }
+  ],
+  "network": {
+   "id": "n",
+   "project_id": "p",
+   "shared": false,
+   "router:external": false,
+   "metadata_stateful_ipv6_address": false
+  },
+  "subnets": [
+   {
+    "id": "n-v4",
+    "network_id": "n",
+    "ip_version": 4,
+    "cidr": "192.168.0.0/24",
+    "enable_dhcp": true,
+    "ipv6_address_mode": null,
+    "dns_nameservers": [],
+    "revision_number": 7
+   },
+   {
+    "id": "n-v6",
+    "network_id": "n",
+    "ip_version": 6,
+    "cidr": "fd00::/64",
+    "enable_dhcp": true,
+    "ipv6_address_mode": "slaac",
+    "dns_nameservers": [],
+    "revision_number": 7
+   }
+  ],
+  "ports": [
+   {
+    "network_id": "n",
+    "device_id": "ovnmeta-n",
+    "device_owner": "network:distributed",
+    "fixed_ips": [
+     {
+      "subnet_id": "n-v4",
+      "ip_address": "192.168.0.2"
+     },
+     {
+      "subnet_id": "n-v6",
+      "ip_address": "fd00::2"
+     }
+    ]
+   },
+   {
+    "network_id": "n",
+    "device_id": "r",
+    "device_owner": "network:router_interface",
+    "fixed_ips": []
+   }
+  ]
+ },
+ {
+  "name": "no subnet",
+  "router": "r",
+  "reason": "NoSubnet",
+  "addresses": [],
+  "routers": [
+   {
+    "id": "r",
+    "project_id": "p"
+   },
+   {
+    "id": "r2",
+    "project_id": "p"
+   }
+  ],
+  "network": {
+   "id": "n",
+   "project_id": "p",
+   "shared": false,
+   "router:external": false,
+   "internal_dns_enabled": false,
+   "metadata_stateful_ipv6_address": false
+  },
+  "subnets": [],
+  "ports": [
+   {
+    "network_id": "n",
+    "device_id": "ovnmeta-n",
+    "device_owner": "network:distributed",
+    "fixed_ips": []
+   },
+   {
+    "network_id": "n",
+    "device_id": "r",
+    "device_owner": "network:router_interface",
+    "fixed_ips": []
+   }
+  ]
+ },
+ {
+  "name": "two subnets in a family",
+  "router": "r",
+  "reason": "MultipleSubnets",
+  "addresses": [],
+  "routers": [
+   {
+    "id": "r",
+    "project_id": "p"
+   },
+   {
+    "id": "r2",
+    "project_id": "p"
+   }
+  ],
+  "network": {
+   "id": "n",
+   "project_id": "p",
+   "shared": false,
+   "router:external": false,
+   "internal_dns_enabled": false,
+   "metadata_stateful_ipv6_address": false
+  },
+  "subnets": [
+   {
+    "id": "n-v4",
+    "network_id": "n",
+    "ip_version": 4,
+    "cidr": "192.168.0.0/24",
+    "enable_dhcp": true,
+    "ipv6_address_mode": null,
+    "dns_nameservers": [],
+    "revision_number": 7
+   },
+   {
+    "id": "x",
+    "network_id": "n",
+    "ip_version": 4,
+    "cidr": "192.168.9.0/24",
+    "enable_dhcp": true,
+    "ipv6_address_mode": null,
+    "dns_nameservers": [],
+    "revision_number": 7
+   }
+  ],
+  "ports": [
+   {
+    "network_id": "n",
+    "device_id": "ovnmeta-n",
+    "device_owner": "network:distributed",
+    "fixed_ips": [
+     {
+      "subnet_id": "n-v4",
+      "ip_address": "192.168.0.2"
+     },
+     {
+      "subnet_id": "n-v6",
+      "ip_address": "fd00::2"
+     }
+    ]
+   },
+   {
+    "network_id": "n",
+    "device_id": "r",
+    "device_owner": "network:router_interface",
+    "fixed_ips": []
+   }
+  ]
+ },
+ {
+  "name": "a second subnet without DHCP",
+  "router": "r",
+  "reason": "Validated",
+  "addresses": [
+   "192.168.0.2",
+   "fd00::2"
+  ],
+  "routers": [
+   {
+    "id": "r",
+    "project_id": "p"
+   },
+   {
+    "id": "r2",
+    "project_id": "p"
+   }
+  ],
+  "network": {
+   "id": "n",
+   "project_id": "p",
+   "shared": false,
+   "router:external": false,
+   "internal_dns_enabled": false,
+   "metadata_stateful_ipv6_address": false
+  },
+  "subnets": [
+   {
+    "id": "n-v4",
+    "network_id": "n",
+    "ip_version": 4,
+    "cidr": "192.168.0.0/24",
+    "enable_dhcp": true,
+    "ipv6_address_mode": null,
+    "dns_nameservers": [],
+    "revision_number": 7
+   },
+   {
+    "id": "n-v6",
+    "network_id": "n",
+    "ip_version": 6,
+    "cidr": "fd00::/64",
+    "enable_dhcp": true,
+    "ipv6_address_mode": "slaac",
+    "dns_nameservers": [],
+    "revision_number": 7
+   },
+   {
+    "id": "x",
+    "network_id": "n",
+    "ip_version": 4,
+    "cidr": "192.168.0.0/24",
+    "enable_dhcp": false,
+    "ipv6_address_mode": null,
+    "dns_nameservers": [],
+    "revision_number": 7
+   }
+  ],
+  "ports": [
+   {
+    "network_id": "n",
+    "device_id": "ovnmeta-n",
+    "device_owner": "network:distributed",
+    "fixed_ips": [
+     {
+      "subnet_id": "n-v4",
+      "ip_address": "192.168.0.2"
+     },
+     {
+      "subnet_id": "n-v6",
+      "ip_address": "fd00::2"
+     }
+    ]
+   },
+   {
+    "network_id": "n",
+    "device_id": "r",
+    "device_owner": "network:router_interface",
+    "fixed_ips": []
+   }
+  ]
+ },
+ {
+  "name": "no DHCP",
+  "router": "r",
+  "reason": "NoDHCPSubnet",
+  "addresses": [],
+  "routers": [
+   {
+    "id": "r",
+    "project_id": "p"
+   },
+   {
+    "id": "r2",
+    "project_id": "p"
+   }
+  ],
+  "network": {
+   "id": "n",
+   "project_id": "p",
+   "shared": false,
+   "router:external": false,
+   "internal_dns_enabled": false,
+   "metadata_stateful_ipv6_address": false
+  },
+  "subnets": [
+   {
+    "id": "n-v4",
+    "network_id": "n",
+    "ip_version": 4,
+    "cidr": "192.168.0.0/24",
+    "enable_dhcp": false,
+    "ipv6_address_mode": null,
+    "dns_nameservers": [],
+    "revision_number": 7
+   }
+  ],
+  "ports": [
+   {
+    "network_id": "n",
+    "device_id": "ovnmeta-n",
+    "device_owner": "network:distributed",
+    "fixed_ips": []
+   },
+   {
+    "network_id": "n",
+    "device_id": "r",
+    "device_owner": "network:router_interface",
+    "fixed_ips": []
+   }
+  ]
+ },
+ {
+  "name": "stateful without an address",
+  "router": "r",
+  "reason": "StatefulMetadataOff",
+  "addresses": [],
+  "routers": [
+   {
+    "id": "r",
+    "project_id": "p"
+   },
+   {
+    "id": "r2",
+    "project_id": "p"
+   }
+  ],
+  "network": {
+   "id": "n",
+   "project_id": "p",
+   "shared": false,
+   "router:external": false,
+   "internal_dns_enabled": false,
+   "metadata_stateful_ipv6_address": false
+  },
+  "subnets": [
+   {
+    "id": "n-v4",
+    "network_id": "n",
+    "ip_version": 4,
+    "cidr": "192.168.0.0/24",
+    "enable_dhcp": true,
+    "ipv6_address_mode": null,
+    "dns_nameservers": [],
+    "revision_number": 7
+   },
+   {
+    "id": "n-v6",
+    "network_id": "n",
+    "ip_version": 6,
+    "cidr": "fd00::/64",
+    "enable_dhcp": true,
+    "ipv6_address_mode": "dhcpv6-stateful",
+    "dns_nameservers": [],
+    "revision_number": 7
+   }
+  ],
+  "ports": [
+   {
+    "network_id": "n",
+    "device_id": "ovnmeta-n",
+    "device_owner": "network:distributed",
+    "fixed_ips": [
+     {
+      "subnet_id": "n-v4",
+      "ip_address": "192.168.0.2"
+     },
+     {
+      "subnet_id": "n-v6",
+      "ip_address": "fd00::2"
+     }
+    ]
+   },
+   {
+    "network_id": "n",
+    "device_id": "r",
+    "device_owner": "network:router_interface",
+    "fixed_ips": []
+   }
+  ]
+ },
+ {
+  "name": "stateful with an address",
+  "router": "r",
+  "reason": "Validated",
+  "addresses": [
+   "fd00::2"
+  ],
+  "routers": [
+   {
+    "id": "r",
+    "project_id": "p"
+   },
+   {
+    "id": "r2",
+    "project_id": "p"
+   }
+  ],
+  "network": {
+   "id": "n",
+   "project_id": "p",
+   "shared": false,
+   "router:external": false,
+   "internal_dns_enabled": false,
+   "metadata_stateful_ipv6_address": true
+  },
+  "subnets": [
+   {
+    "id": "n-v6",
+    "network_id": "n",
+    "ip_version": 6,
+    "cidr": "fd00::/64",
+    "enable_dhcp": true,
+    "ipv6_address_mode": "dhcpv6-stateful",
+    "dns_nameservers": [],
+    "revision_number": 7
+   }
+  ],
+  "ports": [
+   {
+    "network_id": "n",
+    "device_id": "ovnmeta-n",
+    "device_owner": "network:distributed",
+    "fixed_ips": [
+     {
+      "subnet_id": "n-v6",
+      "ip_address": "fd00::2"
+     }
+    ]
+   },
+   {
+    "network_id": "n",
+    "device_id": "r",
+    "device_owner": "network:router_interface",
+    "fixed_ips": []
+   }
+  ]
+ },
+ {
+  "name": "no metadata address",
+  "router": "r",
+  "reason": "NoMetadataAddress",
+  "addresses": [],
+  "routers": [
+   {
+    "id": "r",
+    "project_id": "p"
+   },
+   {
+    "id": "r2",
+    "project_id": "p"
+   }
+  ],
+  "network": {
+   "id": "n",
+   "project_id": "p",
+   "shared": false,
+   "router:external": false,
+   "internal_dns_enabled": false,
+   "metadata_stateful_ipv6_address": false
+  },
+  "subnets": [
+   {
+    "id": "n-v4",
+    "network_id": "n",
+    "ip_version": 4,
+    "cidr": "192.168.0.0/24",
+    "enable_dhcp": true,
+    "ipv6_address_mode": null,
+    "dns_nameservers": [],
+    "revision_number": 7
+   },
+   {
+    "id": "n-v6",
+    "network_id": "n",
+    "ip_version": 6,
+    "cidr": "fd00::/64",
+    "enable_dhcp": true,
+    "ipv6_address_mode": "slaac",
+    "dns_nameservers": [],
+    "revision_number": 7
+   }
+  ],
+  "ports": [
+   {
+    "network_id": "n",
+    "device_id": "ovnmeta-n",
+    "device_owner": "network:distributed",
+    "fixed_ips": []
+   },
+   {
+    "network_id": "n",
+    "device_id": "r",
+    "device_owner": "network:router_interface",
+    "fixed_ips": []
+   }
+  ]
+ },
+ {
+  "name": "metadata address of the wrong family",
+  "router": "r",
+  "reason": "NoMetadataAddress",
+  "addresses": [],
+  "routers": [
+   {
+    "id": "r",
+    "project_id": "p"
+   },
+   {
+    "id": "r2",
+    "project_id": "p"
+   }
+  ],
+  "network": {
+   "id": "n",
+   "project_id": "p",
+   "shared": false,
+   "router:external": false,
+   "internal_dns_enabled": false,
+   "metadata_stateful_ipv6_address": false
+  },
+  "subnets": [
+   {
+    "id": "n-v4",
+    "network_id": "n",
+    "ip_version": 4,
+    "cidr": "192.168.0.0/24",
+    "enable_dhcp": true,
+    "ipv6_address_mode": null,
+    "dns_nameservers": [],
+    "revision_number": 7
+   }
+  ],
+  "ports": [
+   {
+    "network_id": "n",
+    "device_id": "ovnmeta-n",
+    "device_owner": "network:distributed",
+    "fixed_ips": [
+     {
+      "subnet_id": "n-v4",
+      "ip_address": "fd00::2"
+     }
+    ]
+   },
+   {
+    "network_id": "n",
+    "device_id": "r",
+    "device_owner": "network:router_interface",
+    "fixed_ips": []
+   }
+  ]
+ },
+ {
+  "name": "the router is of another project",
+  "router": "r",
+  "reason": "OtherProject",
+  "addresses": [],
+  "routers": [
+   {
+    "id": "r",
+    "project_id": "q"
+   },
+   {
+    "id": "r2",
+    "project_id": "q"
+   }
+  ],
+  "network": {
+   "id": "n",
+   "project_id": "p",
+   "shared": false,
+   "router:external": false,
+   "internal_dns_enabled": false,
+   "metadata_stateful_ipv6_address": false
+  },
+  "subnets": [
+   {
+    "id": "n-v4",
+    "network_id": "n",
+    "ip_version": 4,
+    "cidr": "192.168.0.0/24",
+    "enable_dhcp": true,
+    "ipv6_address_mode": null,
+    "dns_nameservers": [],
+    "revision_number": 7
+   },
+   {
+    "id": "n-v6",
+    "network_id": "n",
+    "ip_version": 6,
+    "cidr": "fd00::/64",
+    "enable_dhcp": true,
+    "ipv6_address_mode": "slaac",
+    "dns_nameservers": [],
+    "revision_number": 7
+   }
+  ],
+  "ports": [
+   {
+    "network_id": "n",
+    "device_id": "ovnmeta-n",
+    "device_owner": "network:distributed",
+    "fixed_ips": [
+     {
+      "subnet_id": "n-v4",
+      "ip_address": "192.168.0.2"
+     },
+     {
+      "subnet_id": "n-v6",
+      "ip_address": "fd00::2"
+     }
+    ]
+   },
+   {
+    "network_id": "n",
+    "device_id": "r",
+    "device_owner": "network:router_interface",
+    "fixed_ips": []
+   }
+  ]
+ },
+ {
+  "name": "two routers",
+  "router": "r",
+  "reason": "MultipleRouters",
+  "addresses": [],
+  "routers": [
+   {
+    "id": "r",
+    "project_id": "p"
+   },
+   {
+    "id": "r2",
+    "project_id": "p"
+   }
+  ],
+  "network": {
+   "id": "n",
+   "project_id": "p",
+   "shared": false,
+   "router:external": false,
+   "internal_dns_enabled": false,
+   "metadata_stateful_ipv6_address": false
+  },
+  "subnets": [
+   {
+    "id": "n-v4",
+    "network_id": "n",
+    "ip_version": 4,
+    "cidr": "192.168.0.0/24",
+    "enable_dhcp": true,
+    "ipv6_address_mode": null,
+    "dns_nameservers": [],
+    "revision_number": 7
+   },
+   {
+    "id": "n-v6",
+    "network_id": "n",
+    "ip_version": 6,
+    "cidr": "fd00::/64",
+    "enable_dhcp": true,
+    "ipv6_address_mode": "slaac",
+    "dns_nameservers": [],
+    "revision_number": 7
+   }
+  ],
+  "ports": [
+   {
+    "network_id": "n",
+    "device_id": "ovnmeta-n",
+    "device_owner": "network:distributed",
+    "fixed_ips": [
+     {
+      "subnet_id": "n-v4",
+      "ip_address": "192.168.0.2"
+     },
+     {
+      "subnet_id": "n-v6",
+      "ip_address": "fd00::2"
+     }
+    ]
+   },
+   {
+    "network_id": "n",
+    "device_id": "r",
+    "device_owner": "network:router_interface",
+    "fixed_ips": []
+   },
+   {
+    "network_id": "n",
+    "device_id": "r2",
+    "device_owner": "network:router_interface",
+    "fixed_ips": []
+   }
+  ]
+ }
+]
