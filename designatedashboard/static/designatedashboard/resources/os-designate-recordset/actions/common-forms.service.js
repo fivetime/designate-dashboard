@@ -131,7 +131,7 @@
             key: "description",
             type: "textarea",
             title: gettext("Description"),
-            description: gettext("Details about the zone.")
+            description: gettext("Details about the record set.")
           },
           {
             key: "ttl",

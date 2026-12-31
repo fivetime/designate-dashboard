@@ -155,8 +155,13 @@
       });
     });
 
-    it('shows the reason and the input in the window', function() {
-      inject(function($document, $templateCache, $timeout, $window) {
+    describe('in its window', function() {
+      var $document, $timeout;
+
+      beforeEach(inject(function($injector) {
+        $document = $injector.get('$document');
+        $timeout = $injector.get('$timeout');
+        var $window = $injector.get('$window');
         // The pages of Horizon come with all templates in the cache.
         var templates = ['modal-form', 'fields/array', 'fields/checkboxes', 'fields/default',
                          'fields/help', 'fields/select', 'fields/textarea'];
@@ -166,34 +171,64 @@
           request.open('GET', url, false);
           request.send();
           expect(request.status).toBe(200);
-          $templateCache.put(url, request.responseText);
+          $injector.get('$templateCache').put(url, request.responseText);
         });
-        answer('post', ['The name has to be <below> internal.']);
-        injector.get(prefix + 'zone.actions.create').perform();
-        $rootScope.$apply();
+      }));
 
-        // The window before it is still there while it fades.
-        function inWindow(selector) {
-          return angular.element(
-            $document[0].querySelectorAll('.modal:not([aria-hidden]) ' + selector));
-        }
-        // The name, the description and the e-mail address come first.
-        function values() {
-          return [0, 1, 2].map(function(i) { return inWindow('.form-control').eq(i).val(); });
-        }
-        expect(inWindow('.alert-danger').length).toBe(0);
-        ['a.example.', 'mine', 'a@b'].forEach(function(value, i) {
-          inWindow('.form-control').eq(i).val(value).triggerHandler('input');
-          inWindow('.form-control').eq(i).triggerHandler('change');
-        });
+      afterEach(function() {
+        angular.element($document[0].querySelectorAll('.modal, .modal-backdrop')).remove();
+      });
+
+      // The window before it is still there while it fades.
+      function inWindow(selector) {
+        return angular.element(
+          $document[0].querySelectorAll('.modal:not([aria-hidden]) ' + selector));
+      }
+
+      function type(i, value) {
+        inWindow('.form-control').eq(i).val(value).triggerHandler('input');
+        inWindow('.form-control').eq(i).triggerHandler('change');
+      }
+
+      function submit() {
+        expect(inWindow('.modal-footer .btn-primary').attr('disabled')).toBeUndefined();
         inWindow('.modal-footer .btn-primary').triggerHandler('click');
         $rootScope.$apply();
         $timeout.flush();
+      }
+
+      it('shows the reason and the input', function() {
+        answer('post', ['The name has to be <below> internal.']);
+        perform('zone.actions.create');
+        expect(inWindow('.alert-danger').length).toBe(0);
+        // The name, the description and the e-mail address come first.
+        type(0, 'a.example.');
+        type(1, 'mine');
+        type(2, 'a@b');
+        submit();
         expect($http.post.calls.count()).toBe(1);
         expect(inWindow('.alert-danger').text()).toBe(
           'Unable to create the zone. The name has to be <below> internal.');
-        expect(values()).toEqual(['a.example.', 'mine', 'a@b']);
-        angular.element($document[0].querySelectorAll('.modal, .modal-backdrop')).remove();
+        expect([0, 1, 2].map(function(i) { return inWindow('.form-control').eq(i).val(); }))
+          .toEqual(['a.example.', 'mine', 'a@b']);
+      });
+
+      [
+        ['without attributes', {}],
+        ['with attributes', {visibility: 'private', router_id: 'r1'}],
+        ['with attributes, from its page', 'router_id:r1, visibility:private, ']
+      ].forEach(function(row) {
+        it('updates a zone ' + row[0], function() {
+          answer('patch', [{data: {id: 'z'}}]);
+          perform('zone.actions.update', {
+            id: 'z', name: 'a.internal.', type: 'PRIMARY', email: 'a@b', ttl: 60, masters: [],
+            description: null, attributes: row[1]
+          });
+          type(1, 'mine');
+          submit();
+          expect($http.patch.calls.allArgs().map(function(args) { return args[1]; }))
+            .toEqual([{email: 'a@b', ttl: 60, description: 'mine'}]);
+        });
       });
     });
 

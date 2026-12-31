@@ -54,12 +54,17 @@
      * @returns {{schema, form, model}|*}
      */
     function getUpdateFormConfig() {
-      return getCreateUpdateFormConfig(true);
+      var config = getCreateUpdateFormConfig(true);
+      // They cannot be changed, and a zone has them as an object, which is not
+      // valid here: no zone could be updated.
+      delete config.schema.properties.attributes;
+      config.form = config.form.filter(function (item) { return item.key !== 'attributes'; });
+      return config;
     }
 
     /*
      * Return the create/update zone form.  The two forms are identical except for
-     * during update, some fields are read-only.
+     * during update, some fields are read-only and the attributes are left out.
      *
      * @param readonly - sets readonly value on form fields that change between update and create
      * @returns {object} a schema form config, including default model

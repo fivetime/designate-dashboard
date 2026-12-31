@@ -1,0 +1,5 @@
+---
+fixes:
+  - |
+    A zone can be updated again. The form took the attributes of the zone for
+    a list, so it was never valid and could not be submitted.

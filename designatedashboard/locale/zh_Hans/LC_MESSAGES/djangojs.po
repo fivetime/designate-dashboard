@@ -215,6 +215,9 @@ msgstr "记录集的 DNS 名称，以“.”结尾"
 msgid "DNS name must end with '.'"
 msgstr "DNS 名称必须以“.”结尾"
 
+msgid "Details about the record set."
+msgstr "记录集的说明。"
+
 msgid "Details about the zone."
 msgstr "区域的说明。"
 
