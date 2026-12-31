@@ -51,6 +51,7 @@ class FakeNeutron:
         self.data = {k: {} for k in ('networks', 'subnets', 'ports',
                                      'routers', 'rbac-policies')}
         self.puts = []
+        self.gets = 0
         self.fail = {}      # path -> status
 
     def add(self, id, project='p', name='', router=None, dns=(),
@@ -88,6 +89,11 @@ class FakeNeutron:
         response._content = json.dumps(body).encode()
         return response
 
+    @staticmethod
+    def assert_ends(gets):
+        if gets > 500:
+            raise AssertionError('Neutron is asked forever')
+
     def get(self, path, params=None):
         if path in self.fail:
             return self._answer(self.fail[path], {'NeutronError': {
@@ -106,12 +112,18 @@ class FakeNeutron:
                 'type': 'HTTPBadRequest', 'detail': '', 'message':
                 "['id'] is invalid attribute for sort_keys"}})
         params.pop('sort_dir', None)
+        self.gets += 1
+        self.assert_ends(self.gets)
+        page = 2
+        if kind == 'rbac-policies':
+            # Has no pages: Neutron answers everything, whatever the marker.
+            marker, page = '', 1000
         items = [copy.deepcopy(v) for k, v in sorted(self.data[kind].items())
                  if k > marker]
         for key, want in params.items():
             want = want if isinstance(want, (list, tuple)) else [want]
             items = [i for i in items if i[key] in want]
-        return self._answer(200, {kind.replace('-', '_'): items[:2]})
+        return self._answer(200, {kind.replace('-', '_'): items[:page]})
 
     def put(self, path, json=None, headers=None):
         self.puts.append((path, json))

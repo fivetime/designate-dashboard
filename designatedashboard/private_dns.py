@@ -205,12 +205,16 @@ def _list(neutron, collection, **query):
     # Neutron sorts pages by ID itself, and refuses to be asked for that where
     # rbac-policies are listed.
     query.update(limit=1000)
+    seen = set()
     while True:
         response = neutron.get('/' + collection, params=query)
         exceptions.raise_from_response(response)
         page = response.json()[collection.replace('-', '_')]
+        # rbac-policies have no pages: each time all of them are answered.
+        page = [item for item in page if item['id'] not in seen]
         if not page:
             return out
+        seen.update(item['id'] for item in page)
         out += page
         query['marker'] = page[-1]['id']
 
