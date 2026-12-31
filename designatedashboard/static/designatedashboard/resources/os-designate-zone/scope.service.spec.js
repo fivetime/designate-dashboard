@@ -31,7 +31,9 @@
       toast = $injector.get('horizon.framework.widgets.toast.service');
       spyOn($injector.get('horizon.framework.widgets.modal-wait-spinner.service'),
             'showModalSpinner');
-      scopes = {enabled: true, routers: [{id: 'r1', name: ''}, {id: 'r2', name: 'web'}]};
+      scopes = {
+        enabled: true, suffixes: [], routers: [{id: 'r1', name: ''}, {id: 'r2', name: 'web'}]
+      };
       spyOn(api, 'getScopes').and.callFake(function() {
         return scopes ? $q.when({data: scopes}) : $q.reject();
       });
@@ -114,6 +116,30 @@
           router_id: 'r2',
           attributes: [{key: 'az', value: 'x'}, {key: 'router_id', value: 'r1'}]
         }).sent.attributes).toEqual({az: 'x', visibility: 'private', router_id: 'r2'});
+      });
+
+      describe('says what the name must end with', function() {
+        function hint(suffixes) {
+          scopes.suffixes = suffixes;
+          var config = submit({}).config;
+          return config.form.filter(function(item) { return item.type === 'help'; });
+        }
+
+        it('for private zones only', function() {
+          var hints = hint(['internal.', '<b>.']);
+          expect(hints.length).toBe(1);
+          expect(hints[0].helpvalue).toContain(
+            'The name of a private zone has to end with: .internal., .&lt;b&gt;.');
+          ['private', 'public'].forEach(function(visibility) {
+            expect($rootScope.$eval(hints[0].condition, {
+              model: {type: 'PRIMARY', visibility: visibility}
+            })).toBe(visibility === 'private');
+          });
+        });
+
+        it('unless any name will do', function() {
+          expect(hint([])).toEqual([]);
+        });
       });
 
       it('offers the choice for primary zones only', function() {

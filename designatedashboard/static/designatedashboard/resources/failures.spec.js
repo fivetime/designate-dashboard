@@ -71,11 +71,26 @@
       });
     });
 
+    [0, -1].forEach(function(status) {
+      it('tells to reload the page without an answer: ' + status, function() {
+        spyOn($http, 'get').and.returnValue($q.reject({status: status, data: null}));
+        expect(outcome(injector.get(prefix + 'zone.api').getPrivateNetworks())).toBe('failure');
+        expect(outcome(injector.get(prefix + 'zone.api').getScopes())).toBe('failure');
+        expect(toast.add.calls.allArgs().map(function(args) { return args[1]; })).toEqual([
+          'Unable to retrieve the networks for private zones.',
+          'Unable to retrieve the routers for private zones.'
+        ].map(function(text) {
+          return text + ' The server did not answer. If this page was open for a long time, ' +
+            'reload it to sign in again.';
+        }));
+      });
+    });
+
     it('does not break the create form', function() {
       var modal = injector.get('horizon.framework.widgets.form.ModalFormService');
       var hide = spyOn(
         injector.get('horizon.framework.widgets.modal-wait-spinner.service'), 'hideModalSpinner');
-      spyOn(modal, 'open').and.returnValue($q.when({model: {name: 'a.example.'}}));
+      spyOn(modal, 'open').and.returnValues($q.when({model: {name: 'a.example.'}}), $q.reject());
       spyOn($http, 'get').and.returnValue($q.when({data: {enabled: false, routers: []}}));
       refuse('post', 'Duplicate Zone');
       expect(outcome(injector.get(prefix + 'zone.actions.create').perform())).toBe('success');

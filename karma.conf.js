@@ -78,6 +78,7 @@ module.exports = function (config) {
 
       // TODO: These should be mocked.
       toxPath + '/horizon/static/horizon/js/horizon.js',
+      toxPath + '/horizon/static/horizon/js/horizon.uuid.js',
 
       /**
        * Include framework source code from horizon that we need.
@@ -124,7 +125,14 @@ module.exports = function (config) {
        */
       './designatedashboard/static/**/*.html',
 
+      // The windows of Horizon, for tests that open one.
+      {pattern: toxPath + 'horizon/static/framework/widgets/**/*.html', included: false}
+
     ],
+
+    proxies: {
+      '/static/framework/': '/absolute' + toxPath + 'horizon/static/framework/'
+    },
 
     autoWatch: true,
 

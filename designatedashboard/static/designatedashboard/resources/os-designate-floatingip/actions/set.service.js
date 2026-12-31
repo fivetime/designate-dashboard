@@ -28,9 +28,8 @@
     'designatedashboard.resources.os-designate-floatingip.resourceType',
     'designatedashboard.resources.util',
     'horizon.app.core.openstack-service-api.serviceCatalog',
-    'horizon.framework.widgets.form.ModalFormService',
-    'horizon.framework.widgets.toast.service',
-    'horizon.framework.widgets.modal-wait-spinner.service'
+    'designatedashboard.resources.form',
+    'horizon.framework.widgets.toast.service'
   ];
 
   /*
@@ -45,9 +44,8 @@
                   resourceTypeName,
                   util,
                   serviceCatalog,
-                  schemaFormModalService,
-                  toast,
-                  waitSpinner) {
+                  formService,
+                  toast) {
     var dnsServiceEnabled;
     var title = null; // Set once perform is called
     var formConfig = {
@@ -133,23 +131,14 @@
       // Remember the ID for use during submit
       formConfig.model.floatingIpId = item.id;
 
-      return schemaFormModalService.open(formConfig).then(onSubmit, onCancel);
+      return formService.open(formConfig, title, onSubmit);
     }
 
-    function onSubmit(context) {
-      var model = angular.copy(context.model);
-      var floatingIpId = formConfig.model.floatingIpId;
-
-      waitSpinner.showModalSpinner(title);
-      return api.set(floatingIpId, model).then(onSuccess, onFailure);
-    }
-
-    function onCancel() {
-      waitSpinner.hideModalSpinner();
+    function onSubmit(model) {
+      return api.set(model.floatingIpId, model).then(onSuccess);
     }
 
     function onSuccess(response) {
-      waitSpinner.hideModalSpinner();
       var floatingIp = response.data;
       toast.add('success', message.success);
 
@@ -161,10 +150,6 @@
         deleted: [],
         failed: []
       };
-    }
-
-    function onFailure() {
-      waitSpinner.hideModalSpinner();
     }
   }
 })();

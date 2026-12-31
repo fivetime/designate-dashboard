@@ -20,7 +20,8 @@
     .factory('designatedashboard.resources.os-designate-zone.scope', scopeService);
 
   scopeService.$inject = [
-    'designatedashboard.resources.os-designate-zone.api'
+    'designatedashboard.resources.os-designate-zone.api',
+    'designatedashboard.resources.util'
   ];
 
   /*
@@ -30,7 +31,7 @@
    * the networks behind one of its routers. Designate keeps this in the
    * attributes 'visibility' and 'router_id' of the zone.
    */
-  function scopeService(api) {
+  function scopeService(api, util) {
     return {
       addToForm: addToForm,
       toAttributes: toAttributes,
@@ -40,13 +41,13 @@
     ///////////////
 
     /*
-     * Runs onEnabled with the routers if private zones are offered. Nothing
+     * Runs onEnabled with the routers and the suffixes if private zones are offered. Nothing
      * depends on the scopes, so an error only leaves them out.
      */
     function whenEnabled(onEnabled) {
       return api.getScopes().then(function (response) {
         if (response.data.enabled) {
-          onEnabled(response.data.routers);
+          onEnabled(response.data.routers, response.data.suffixes);
         }
       }).catch(angular.noop);
     }
@@ -55,7 +56,8 @@
      * Adds the choice to the form for a new zone.
      */
     function addToForm(config) {
-      return whenEnabled(function (routers) {
+      return whenEnabled(function (routers, suffixes) {
+        var isPrivate = "model.type == 'PRIMARY' && model.visibility == 'private'";
         var titleMap = [{value: '', name: gettext('All routers of the project')}].concat(
           routers.map(function (router) {
             return {value: router.id, name: router.name || router.id};
@@ -71,7 +73,7 @@
 
         // A private zone is always primary, so ask after the type.
         var keys = config.form.map(function (item) { return item.key; });
-        config.form.splice(keys.indexOf('type') + 1, 0, {
+        var fields = [{
           key: 'visibility',
           title: gettext('Visibility'),
           description: gettext('A private zone is answered only in networks of this project. ' +
@@ -88,9 +90,19 @@
           description: gettext('Answer only in the networks behind this router. Zones for ' +
             'different routers can have the same name.'),
           type: 'select',
-          condition: "model.type == 'PRIMARY' && model.visibility == 'private'",
+          condition: isPrivate,
           titleMap: titleMap
-        });
+        }];
+        if (suffixes.length) {
+          fields.splice(1, 0, {
+            type: 'help',
+            condition: isPrivate,
+            helpvalue: '<div class="alert alert-info">' + util.escape(interpolate(
+              gettext('The name of a private zone has to end with: %s'),
+              [suffixes.map(function (suffix) { return '.' + suffix; }).join(', ')])) + '</div>'
+          });
+        }
+        config.form.splice.apply(config.form, [keys.indexOf('type') + 1, 0].concat(fields));
       });
     }
 

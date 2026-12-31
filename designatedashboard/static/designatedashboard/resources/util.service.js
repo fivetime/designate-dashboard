@@ -34,7 +34,9 @@
       actionMap: actionMap,
       statusMap: statusMap,
       addTimestampIds: addTimestampIds,
-      onRefused: onRefused
+      onRefused: onRefused,
+      explain: explain,
+      escape: escape
     };
 
     return service;
@@ -109,17 +111,39 @@
     /*
      * For the 'catch' of a call that changes something. Shows the message with the
      * reason, and the call stays failed: otherwise callers go on as if it had worked.
+     * The error gets the text that was shown, as 'explanation'.
      *
      * @param message {string} - What did not work, a whole sentence.
      */
     function onRefused(message) {
       return function (error) {
-        var reason = error && error.data;
-        // A proxy answers with a page of its own
-        var known = angular.isString(reason) && reason !== '' && reason.indexOf('<') !== 0;
-        toastService.add('error', known ? message + ' ' + reason : message);
-        return $q.reject(error);
+        var explanation = explain(message, error);
+        toastService.add('error', explanation);
+        return $q.reject(angular.extend({}, error, {explanation: explanation}));
       };
+    }
+
+    /*
+     * The message with the reason of the error, as far as that is known.
+     */
+    function explain(message, error) {
+      var reason = error && error.data;
+      // A proxy in front of Horizon sends a page that is too old to its login,
+      // which the browser does not follow for a call.
+      if (error && error.status <= 0) {
+        return message + ' ' + gettext('The server did not answer. If this page was open for ' +
+          'a long time, reload it to sign in again.');
+      }
+      // A proxy answers with a page of its own
+      var known = angular.isString(reason) && reason !== '' && reason.indexOf('<') !== 0;
+      return known ? message + ' ' + reason : message;
+    }
+
+    /*
+     * For texts in the help of a form, which is HTML: names can be anything.
+     */
+    function escape(text) {
+      return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
   }
 }());

@@ -172,9 +172,13 @@ class ZoneScopes(generic.View):
 
     @rest_utils.ajax()
     def get(self, request):
-        """Tell whether private zones are offered, and list the routers."""
+        """Tell whether private zones are offered, and list the routers.
+
+        The suffixes are what the names of private zones have to be below,
+        nothing if any name will do.
+        """
         if not getattr(settings, 'DESIGNATE_PRIVATE_ZONES', False):
-            return {'enabled': False, 'routers': []}
+            return {'enabled': False, 'routers': [], 'suffixes': []}
         conn = get_sdk_connection(request)
         project_id = request.user.project_id
         # Filter again: a router that belongs to another project cannot be
@@ -183,7 +187,9 @@ class ZoneScopes(generic.View):
                    for router in conn.network.routers(project_id=project_id)
                    if router.project_id == project_id]
         routers.sort(key=lambda router: (router['name'], router['id']))
-        return {'enabled': True, 'routers': routers}
+        suffixes = [suffix.strip('.') + '.' for suffix in getattr(
+            settings, 'DESIGNATE_PRIVATE_ZONE_SUFFIXES', [])]
+        return {'enabled': True, 'routers': routers, 'suffixes': suffixes}
 
 
 @urls.register

@@ -26,3 +26,7 @@ settings.DEFAULT_POLICY_FILES.update({
 # created. Designate must have a private pool (see private_pool_ids in
 # designate.conf) whose zones have the attribute visibility:private.
 # DESIGNATE_PRIVATE_ZONES = False
+
+# What the names of private zones have to be below, for a hint in the form. Set
+# it to private_zone_suffixes in designate.conf. Empty: any name will do.
+# DESIGNATE_PRIVATE_ZONE_SUFFIXES = ['internal.']

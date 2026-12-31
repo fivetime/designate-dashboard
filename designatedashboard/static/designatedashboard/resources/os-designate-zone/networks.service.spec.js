@@ -43,7 +43,7 @@
       sent = [];
       failing = [];
       spyOn(api, 'getScopes').and.returnValue($q.when({data: {
-        enabled: true, routers: [{id: 'r1', name: 'gw'}]}}));
+        enabled: true, suffixes: [], routers: [{id: 'r1', name: 'gw'}]}}));
       spyOn(api, 'getPrivateNetworks').and.callFake(function() {
         return list ? $q.when({data: {networks: list}}) : $q.reject();
       });
@@ -61,6 +61,9 @@
     function run(service, item, values) {
       var config;
       spyOn(modal, 'open').and.callFake(function(formConfig) {
+        if (config) {
+          return $q.reject();
+        }
         config = angular.copy(formConfig);
         angular.extend(formConfig.model, values);
         return $q.when({model: formConfig.model});
@@ -77,7 +80,7 @@
         spyOn(api, 'create').and.callFake(function(model) {
           created = model;
           expect(sent).toEqual([]);
-          return refuse ? $q.reject() : $q.when({data: {id: 'z', name: model.name}});
+          return refuse ? $q.reject({}) : $q.when({data: {id: 'z', name: model.name}});
         });
         return run(create, null, angular.extend(
           {name: 'a.internal.', email: 'a@b', visibility: 'private'}, values));

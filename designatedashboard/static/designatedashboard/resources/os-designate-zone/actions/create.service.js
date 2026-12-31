@@ -31,9 +31,8 @@
     'designatedashboard.resources.os-designate-zone.scope',
     'horizon.app.core.openstack-service-api.policy',
     'horizon.app.core.openstack-service-api.serviceCatalog',
-    'horizon.framework.widgets.form.ModalFormService',
-    'horizon.framework.widgets.toast.service',
-    'horizon.framework.widgets.modal-wait-spinner.service'
+    'designatedashboard.resources.form',
+    'horizon.framework.widgets.toast.service'
   ];
 
   /*
@@ -51,9 +50,8 @@
                   zoneScope,
                   policy,
                   serviceCatalog,
-                  schemaFormModalService,
-                  toast,
-                  waitSpinner) {
+                  formService,
+                  toast) {
     var createZonePolicy, dnsServiceEnabled;
     var title = gettext("Create Zone");
     var message = {
@@ -88,25 +86,24 @@
       return zoneScope.addToForm(formConfig).then(function () {
         return zoneNetworks.addToForm(formConfig);
       }).then(function () {
-        return schemaFormModalService.open(formConfig).then(onSubmit, onCancel);
+        return formService.open(formConfig, gettext('Creating Zone'), onSubmit);
       });
     }
 
-    function onSubmit(context) {
-      var zoneModel = angular.copy(context.model);
+    function onSubmit(zoneModel) {
       // schema form doesn't appear to support populating the masters array directly
       // Map the masters objects to simple array of addresses
-      if (context.model.hasOwnProperty("masters")) {
-        var masters = context.model.masters.map(function (item) {
+      if (zoneModel.hasOwnProperty("masters")) {
+        var masters = zoneModel.masters.map(function (item) {
           return item.address;
         });
         zoneModel.masters = masters;
       }
 
-      if (context.model.hasOwnProperty("attributes") &&
-          context.model.attributes.length > 0) {
+      if (zoneModel.hasOwnProperty("attributes") &&
+          zoneModel.attributes.length > 0) {
         var attributes = {};
-        context.model.attributes.forEach(function (item) {
+        zoneModel.attributes.forEach(function (item) {
           attributes[item.key] = item.value;
         });
         zoneModel.attributes = attributes;
@@ -115,23 +112,16 @@
       var networks = zoneNetworks.take(zoneModel);
       zoneScope.toAttributes(zoneModel);
 
-      waitSpinner.showModalSpinner(gettext('Creating Zone'));
-
       return api.create(zoneModel).then(function (response) {
         return zoneNetworks.apply(networks.map(function (id) {
           return {id: id, enabled: true};
         })).then(function () {
           return onSuccess(response);
         });
-      }, onFailure);
-    }
-
-    function onCancel() {
-      waitSpinner.hideModalSpinner();
+      });
     }
 
     function onSuccess(response) {
-      waitSpinner.hideModalSpinner();
       var zone = response.data;
       toast.add('success', interpolate(message.success, [zone.name]));
 
@@ -143,10 +133,6 @@
         deleted: [],
         failed: []
       };
-    }
-
-    function onFailure() {
-      waitSpinner.hideModalSpinner();
     }
   }
 })();

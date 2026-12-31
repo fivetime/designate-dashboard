@@ -30,9 +30,8 @@
     'designatedashboard.resources.util',
     'horizon.app.core.openstack-service-api.policy',
     'horizon.app.core.openstack-service-api.serviceCatalog',
-    'horizon.framework.widgets.form.ModalFormService',
-    'horizon.framework.widgets.toast.service',
-    'horizon.framework.widgets.modal-wait-spinner.service'
+    'designatedashboard.resources.form',
+    'horizon.framework.widgets.toast.service'
   ];
 
   /*
@@ -49,9 +48,8 @@
                   util,
                   policy,
                   serviceCatalog,
-                  schemaFormModalService,
-                  toast,
-                  waitSpinner) {
+                  formService,
+                  toast) {
     var updateZonePolicy;
     var title = gettext("Update Zone");
     var message = {
@@ -101,31 +99,23 @@
         });
         formConfig.model.masters = masters;
       }
-      return schemaFormModalService.open(formConfig).then(onSubmit, onCancel);
+      return formService.open(formConfig, gettext('Updating Zone'), onSubmit);
     }
 
-    function onSubmit(context) {
-      var zoneModel = angular.copy(context.model);
+    function onSubmit(zoneModel) {
       // schema form doesn't appear to support populating the masters array directly
       // Map the masters objects to simple array of addresses
-      if (context.model.hasOwnProperty("masters")) {
-        var masters = context.model.masters.map(function (item) {
+      if (zoneModel.hasOwnProperty("masters")) {
+        var masters = zoneModel.masters.map(function (item) {
           return item.address;
         });
         zoneModel.masters = masters;
       }
 
-      waitSpinner.showModalSpinner(gettext('Updating Zone'));
-
-      return api.update(zoneModel.id, zoneModel).then(onSuccess, onFailure);
-    }
-
-    function onCancel() {
-      waitSpinner.hideModalSpinner();
+      return api.update(zoneModel.id, zoneModel).then(onSuccess);
     }
 
     function onSuccess(response) {
-      waitSpinner.hideModalSpinner();
       var zone = response.data;
       toast.add('success', message.success);
 
@@ -137,10 +127,6 @@
         deleted: [],
         failed: []
       };
-    }
-
-    function onFailure() {
-      waitSpinner.hideModalSpinner();
     }
   }
 })();

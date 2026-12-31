@@ -30,9 +30,8 @@
     'horizon.app.core.openstack-service-api.policy',
     'horizon.app.core.openstack-service-api.serviceCatalog',
     'horizon.framework.conf.resource-type-registry.service',
-    'horizon.framework.widgets.form.ModalFormService',
-    'horizon.framework.widgets.toast.service',
-    'horizon.framework.widgets.modal-wait-spinner.service'
+    'designatedashboard.resources.form',
+    'horizon.framework.widgets.toast.service'
   ];
 
   /*
@@ -49,9 +48,8 @@
                   policy,
                   serviceCatalog,
                   registry,
-                  schemaFormModalService,
-                  toast,
-                  waitSpinner) {
+                  formService,
+                  toast) {
     var createRecordSetPolicy, dnsServiceEnabled;
     var title = gettext("Create Record Set");
     var message = {
@@ -87,31 +85,24 @@
       formConfig.model.zoneId = item.id;
 
       formConfig.title = title;
-      return schemaFormModalService.open(formConfig).then(onSubmit, onCancel);
+      return formService.open(formConfig, gettext('Creating Record Set'), onSubmit);
     }
 
-    function onSubmit(context) {
-      var model = angular.copy(context.model);
+    function onSubmit(model) {
       var zoneId = model.zoneId;
       delete model.zoneId;
 
       // schema form doesn't appear to support populating arrays directly
       // Map the records objects to simple array of records
-      var records = context.model.records.map(function (item) {
+      var records = model.records.map(function (item) {
         return item.record;
       });
       model.records = records;
 
-      waitSpinner.showModalSpinner(gettext('Creating Record Set'));
-      return api.create(zoneId, model).then(onSuccess, onFailure);
-    }
-
-    function onCancel() {
-      waitSpinner.hideModalSpinner();
+      return api.create(zoneId, model).then(onSuccess);
     }
 
     function onSuccess(response) {
-      waitSpinner.hideModalSpinner();
       var zone = response.data;
       toast.add('success', interpolate(message.success, [zone.name]));
 
@@ -123,10 +114,6 @@
         deleted: [],
         failed: []
       };
-    }
-
-    function onFailure() {
-      waitSpinner.hideModalSpinner();
     }
   }
 })();

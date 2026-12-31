@@ -32,9 +32,8 @@
     'horizon.app.core.openstack-service-api.policy',
     'horizon.app.core.openstack-service-api.serviceCatalog',
     'horizon.framework.util.q.extensions',
-    'horizon.framework.widgets.form.ModalFormService',
-    'horizon.framework.widgets.toast.service',
-    'horizon.framework.widgets.modal-wait-spinner.service'
+    'designatedashboard.resources.form',
+    'horizon.framework.widgets.toast.service'
   ];
 
   /*
@@ -53,9 +52,8 @@
                   policy,
                   serviceCatalog,
                   $qExtensions,
-                  schemaFormModalService,
-                  toast,
-                  waitSpinner) {
+                  formService,
+                  toast) {
     var updateRecordSetPolicy;
     var title = gettext("Update Record Set");
     var message = {
@@ -114,31 +112,23 @@
         });
         formConfig.model.records = records;
       }
-      return schemaFormModalService.open(formConfig).then(onSubmit, onCancel);
+      return formService.open(formConfig, gettext('Updating Record Set'), onSubmit);
     }
 
-    function onSubmit(context) {
-      var model = angular.copy(context.model);
+    function onSubmit(model) {
       // schema form doesn't appear to support populating the records array directly
       // Map the records objects to simple array of records
-      if (context.model.hasOwnProperty("records")) {
-        var records = context.model.records.map(function (item) {
+      if (model.hasOwnProperty("records")) {
+        var records = model.records.map(function (item) {
           return item.record;
         });
         model.records = records;
       }
 
-      waitSpinner.showModalSpinner(gettext('Updating Record Set'));
-
-      return api.update(model.zoneId, model.id, model).then(onSuccess, onFailure);
-    }
-
-    function onCancel() {
-      waitSpinner.hideModalSpinner();
+      return api.update(model.zoneId, model.id, model).then(onSuccess);
     }
 
     function onSuccess(response) {
-      waitSpinner.hideModalSpinner();
       var recordset = response.data;
       toast.add('success', message.success);
 
@@ -150,10 +140,6 @@
         deleted: [],
         failed: []
       };
-    }
-
-    function onFailure() {
-      waitSpinner.hideModalSpinner();
     }
   }
 })();

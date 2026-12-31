@@ -1,0 +1,8 @@
+---
+features:
+  - |
+    A form for a zone, a record set or a PTR record opens again with its input
+    and the reason when Designate refuses it.
+  - |
+    The new setting ``DESIGNATE_PRIVATE_ZONE_SUFFIXES`` makes the form for a
+    new zone tell what the name of a private zone has to end with.

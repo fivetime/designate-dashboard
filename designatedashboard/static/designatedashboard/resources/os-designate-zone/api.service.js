@@ -109,7 +109,8 @@
     function getScopes() {
       return httpService.get(apiPassthroughUrl + 'v2/zone-scopes/')
         .catch(function (error) {
-          toastService.add('warning', gettext('Unable to retrieve the routers for private zones.'));
+          toastService.add('warning', util.explain(
+            gettext('Unable to retrieve the routers for private zones.'), error));
           throw error;
         });
     }

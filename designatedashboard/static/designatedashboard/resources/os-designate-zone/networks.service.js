@@ -22,6 +22,7 @@
   networksService.$inject = [
     '$q',
     'designatedashboard.resources.os-designate-zone.api',
+    'designatedashboard.resources.util',
     'horizon.framework.widgets.toast.service'
   ];
 
@@ -32,7 +33,7 @@
    * That is a property of a network, and not of a zone: one that is turned on
    * resolves all private zones that are for it.
    */
-  function networksService($q, api, toast) {
+  function networksService($q, api, util, toast) {
     var consequences = gettext('The DNS servers of a network that is turned on are replaced, and ' +
       'OVN no longer resolves the names of its ports. Running instances change when they renew ' +
       'their DHCP lease or restart.');
@@ -174,7 +175,7 @@
         description: consequences,
         type: 'checkboxes',
         titleMap: networks.map(function (network) {
-          return {value: network.id, name: escape(label(network))};
+          return {value: network.id, name: util.escape(label(network))};
         })
       };
     }
@@ -194,13 +195,8 @@
     function help(lines) {
       return {
         type: 'help',
-        helpvalue: '<p>' + [].concat(lines).map(escape).join('<br>') + '</p>'
+        helpvalue: '<p>' + [].concat(lines).map(util.escape).join('<br>') + '</p>'
       };
-    }
-
-    // The form shows these texts as HTML, and names can be anything.
-    function escape(text) {
-      return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
     function reason(problem) {

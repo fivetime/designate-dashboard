@@ -37,7 +37,8 @@ class ZoneScopesTest(SimpleTestCase):
         return response.status_code, json.loads(response.content)
 
     def test_disabled_by_default(self):
-        self.assertEqual((200, {'enabled': False, 'routers': []}),
+        self.assertEqual((200, {'enabled': False, 'routers': [],
+                                'suffixes': []}),
                          self._get())
         self.conn.network.routers.assert_not_called()
 
@@ -54,7 +55,7 @@ class ZoneScopesTest(SimpleTestCase):
                                 ('web', '', 'foreign')):
             router.name = name
         self.assertEqual(
-            (200, {'enabled': True, 'routers': [
+            (200, {'enabled': True, 'suffixes': [], 'routers': [
                 {'id': 'r1', 'name': ''}, {'id': 'r2', 'name': 'web'}]}),
             self._get())
         self.conn.network.routers.assert_called_once_with(
@@ -64,3 +65,9 @@ class ZoneScopesTest(SimpleTestCase):
     def test_neutron_failure_is_an_error(self):
         self.conn.network.routers.side_effect = Exception('no neutron')
         self.assertEqual(500, self._get()[0])
+
+    @override_settings(DESIGNATE_PRIVATE_ZONES=True,
+                       DESIGNATE_PRIVATE_ZONE_SUFFIXES=['internal', '.lan.'])
+    def test_suffixes(self):
+        self.conn.network.routers.return_value = []
+        self.assertEqual(['internal.', 'lan.'], self._get()[1]['suffixes'])
