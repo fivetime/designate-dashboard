@@ -202,7 +202,9 @@ def _of(neutron, collection, key, ids, **query):
 def _list(neutron, collection, **query):
     # Not with the methods of openstacksdk: they drop fields it does not know.
     out = []
-    query.update(limit=1000, sort_key='id')
+    # Neutron sorts pages by ID itself, and refuses to be asked for that where
+    # rbac-policies are listed.
+    query.update(limit=1000)
     while True:
         response = neutron.get('/' + collection, params=query)
         exceptions.raise_from_response(response)

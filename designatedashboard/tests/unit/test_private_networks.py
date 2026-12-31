@@ -96,7 +96,16 @@ class FakeNeutron:
         params = dict(params or {})
         marker = params.pop('marker', '')
         params.pop('limit', None)
-        params.pop('sort_key', None)
+        # As Neutron does. It sorts pages by ID anyway.
+        if ('sort_key' in params) != ('sort_dir' in params):
+            return self._answer(400, {'NeutronError': {
+                'type': 'BadRequest', 'detail': '', 'message':
+                'The number of sort_keys and sort_dirs must be same'}})
+        if params.pop('sort_key', None) and kind == 'rbac-policies':
+            return self._answer(400, {'NeutronError': {
+                'type': 'HTTPBadRequest', 'detail': '', 'message':
+                "['id'] is invalid attribute for sort_keys"}})
+        params.pop('sort_dir', None)
         items = [copy.deepcopy(v) for k, v in sorted(self.data[kind].items())
                  if k > marker]
         for key, want in params.items():
