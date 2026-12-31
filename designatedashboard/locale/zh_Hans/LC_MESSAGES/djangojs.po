@@ -1,0 +1,532 @@
+# Simplified Chinese translations for designate-dashboard.
+msgid ""
+msgstr ""
+"Project-Id-Version: designate-dashboard VERSION\n"
+"Report-Msgid-Bugs-To: https://bugs.launchpad.net/openstack-i18n/\n"
+"POT-Creation-Date: 2026-12-31 04:37+0000\n"
+"PO-Revision-Date: 2026-12-31 04:40+0000\n"
+"Language: zh_Hans\n"
+"Language-Team: Simplified Chinese\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+msgid "None"
+msgstr "无"
+
+msgid "Create"
+msgstr "创建"
+
+msgid "Active"
+msgstr "运行中"
+
+msgid "Pending"
+msgstr "等待中"
+
+msgid ""
+"The server did not answer. If this page was open for a long time, reload "
+"it to sign in again."
+msgstr "服务器没有应答。如果本页已经打开很久，请刷新页面重新登录。"
+
+msgid "Unable to retrieve the floating IP PTRs."
+msgstr "无法获取浮动 IP 的 PTR 列表。"
+
+#, python-format
+msgid "Unable to get the floating IP PTR %s"
+msgstr "无法获取浮动 IP PTR %s"
+
+msgid "Unable to set the floating IP PTR record."
+msgstr "无法设置浮动 IP 的 PTR 记录。"
+
+msgid "Floating IP"
+msgid_plural "Floating IPs"
+msgstr[0] "浮动 IP"
+
+msgid "ID"
+msgstr "ID"
+
+msgid "PTR Domain Name"
+msgstr "PTR 域名"
+
+msgid "PTR Description"
+msgstr "PTR 描述"
+
+msgid "Time To Live"
+msgstr "生存时间"
+
+msgid "Address"
+msgstr "地址"
+
+msgid "Status"
+msgstr "状态"
+
+msgid "Action"
+msgstr "操作"
+
+msgid "Set"
+msgstr "设置"
+
+msgid "Unset"
+msgstr "清除"
+
+msgid "Domain Name"
+msgstr "域名"
+
+msgid "Domain name ending in '.'"
+msgstr "以“.”结尾的域名"
+
+msgid "Domain must end with '.'"
+msgstr "域名必须以“.”结尾"
+
+msgid "Description"
+msgstr "描述"
+
+msgid "Details about the PTR record."
+msgstr "PTR 记录的说明。"
+
+msgid "TTL"
+msgstr "TTL"
+
+msgid "Time To Live in seconds."
+msgstr "生存时间，单位为秒。"
+
+msgid "Domain name PTR was successfully set."
+msgstr "PTR 域名设置成功。"
+
+#, python-format
+msgid "Set Domain Name PTR for %s"
+msgstr "为 %s 设置 PTR 域名"
+
+msgid "Domain name PTR successfully unset."
+msgstr "PTR 域名已清除。"
+
+#, python-format
+msgid "Unset Domain Name PTR for %s"
+msgstr "清除 %s 的 PTR 域名"
+
+msgid "Overview"
+msgstr "概览"
+
+msgid "Unable to retrieve the record sets."
+msgstr "无法获取记录集列表。"
+
+msgid "Unable to retrieve the record set."
+msgstr "无法获取记录集。"
+
+msgid "Unable to delete the record set."
+msgstr "无法删除记录集。"
+
+msgid "Unable to create the record set."
+msgstr "无法创建记录集。"
+
+msgid "Unable to update the record set."
+msgstr "无法更新记录集。"
+
+msgid "A - Address record"
+msgstr "A - 地址记录"
+
+msgid "AAAA - IPv6 address record"
+msgstr "AAAA - IPv6 地址记录"
+
+msgid "CNAME - Canonical name record"
+msgstr "CNAME - 规范名称记录"
+
+msgid "MX - Mail exchange record"
+msgstr "MX - 邮件交换记录"
+
+msgid "PTR - Pointer record"
+msgstr "PTR - 指针记录"
+
+msgid "SPF - Sender Policy Framework"
+msgstr "SPF - 发件人策略框架"
+
+msgid "SRV - Service locator"
+msgstr "SRV - 服务定位"
+
+msgid "SSHFP - SSH Public Key Fingerprint"
+msgstr "SSHFP - SSH 公钥指纹"
+
+msgid "TXT - Text record"
+msgstr "TXT - 文本记录"
+
+msgid "SOA - Start of authority record"
+msgstr "SOA - 起始授权记录"
+
+msgid "NS - Name server"
+msgstr "NS - 名称服务器"
+
+msgid "CAA - Certificate Authority Authorization record"
+msgstr "CAA - 证书颁发机构授权记录"
+
+msgid "DNS Record Set"
+msgid_plural "DNS Record Sets"
+msgstr[0] "DNS 记录集"
+
+msgid "Zone ID"
+msgstr "区域 ID"
+
+msgid "Zone Name"
+msgstr "区域名称"
+
+msgid "Project ID"
+msgstr "项目ID"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "Type"
+msgstr "类型"
+
+msgid "Records"
+msgstr "记录"
+
+msgid "Notes"
+msgstr "备注"
+
+msgid "Version"
+msgstr "版本"
+
+msgid "Created At"
+msgstr "创建于"
+
+msgid "Updated At"
+msgstr "更新于"
+
+msgid "Update"
+msgstr "更新"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "Delete Record Sets"
+msgstr "删除记录集"
+
+msgid "Create Record Set"
+msgstr "创建记录集"
+
+msgid "Select the type of record set"
+msgstr "选择记录集的类型"
+
+msgid "DNS name for the record set, ending in '.'"
+msgstr "记录集的 DNS 名称，以“.”结尾"
+
+msgid "DNS name must end with '.'"
+msgstr "DNS 名称必须以“.”结尾"
+
+msgid "Details about the zone."
+msgstr "区域的说明。"
+
+msgid "Records for the record set."
+msgstr "记录集中的记录。"
+
+msgid "Add Record"
+msgstr "添加记录"
+
+msgid "Record"
+msgstr "记录"
+
+#, python-format
+msgid "Record Set %s was successfully created."
+msgstr "记录集 %s 创建成功。"
+
+msgid "Creating Record Set"
+msgstr "正在创建记录集"
+
+#, python-format
+msgid "You are not allowed to delete record sets: %s"
+msgstr "您没有权限删除记录集：%s"
+
+msgid "Confirm Delete Record Set"
+msgid_plural "Confirm Delete Record Sets"
+msgstr[0] "确认删除记录集"
+
+#, python-format
+msgid "You have selected \"%s\". Deleted record set is not recoverable."
+msgid_plural "You have selected \"%s\". Deleted record sets are not recoverable."
+msgstr[0] "您已选择“%s”。记录集删除后无法恢复。"
+
+msgid "Delete Record Set"
+msgid_plural "Delete Record Sets"
+msgstr[0] "删除记录集"
+
+#, python-format
+msgid "Deleted Record Set: %s."
+msgid_plural "Deleted Record Sets: %s."
+msgstr[0] "已删除记录集：%s。"
+
+#, python-format
+msgid "Unable to delete Record Set: %s."
+msgid_plural "Unable to delete Record Sets: %s."
+msgstr[0] "无法删除记录集：%s。"
+
+msgid "Update Record Set"
+msgstr "更新记录集"
+
+msgid "Record Set was successfully updated."
+msgstr "记录集更新成功。"
+
+msgid "Updating Record Set"
+msgstr "正在更新记录集"
+
+msgid "Record Sets"
+msgstr "记录集"
+
+msgid "Details"
+msgstr "详情"
+
+msgid "Associations"
+msgstr "关联"
+
+msgid "Modification Times"
+msgstr "修改时间"
+
+msgid "Unable to retrieve the zone."
+msgstr "无法获取区域。"
+
+msgid "Unable to retrieve the routers for private zones."
+msgstr "无法获取私有区域可用的路由器。"
+
+msgid "Unable to retrieve the networks for private zones."
+msgstr "无法获取私有区域可用的网络。"
+
+msgid "Unable to change private DNS on a network."
+msgstr "无法更改网络的私有 DNS。"
+
+msgid "Unable to delete the zone."
+msgstr "无法删除区域。"
+
+msgid "Unable to create the zone."
+msgstr "无法创建区域。"
+
+msgid "Unable to update the zone."
+msgstr "无法更新区域。"
+
+msgid ""
+"The DNS servers of a network that is turned on are replaced, and OVN no "
+"longer resolves the names of its ports. Running instances change when "
+"they renew their DHCP lease or restart."
+msgstr "启用后，网络的 DNS 服务器会被替换，OVN 不再解析该网络中端口的名称。运行中的实例在续租 DHCP 或重启后生效。"
+
+msgid "Turn on private DNS for networks"
+msgstr "为网络启用私有 DNS"
+
+msgid "Private DNS Networks"
+msgstr "私有 DNS 网络"
+
+msgid "Networks that resolve the private zones of the project"
+msgstr "能解析本项目私有区域的网络"
+
+msgid "DNS servers for networks that are turned off"
+msgstr "停用后网络使用的 DNS 服务器"
+
+msgid ""
+"IP addresses, separated by commas. Leave it empty for the default of the "
+"cloud."
+msgstr "IP 地址，用逗号分隔。留空则使用云平台的默认值。"
+
+msgid "No network of the project can use private DNS."
+msgstr "本项目没有可以使用私有 DNS 的网络。"
+
+msgid "These networks cannot be changed here:"
+msgstr "以下网络不能在这里更改："
+
+#, python-format
+msgid "Private DNS was changed on %s network."
+msgid_plural "Private DNS was changed on %s networks."
+msgstr[0] "已更改 %s 个网络的私有 DNS。"
+
+#, python-format
+msgid "%s (router %s)"
+msgstr "%s（路由器 %s）"
+
+#, python-format
+msgid "%s, DNS servers now: %s"
+msgstr "%s，当前 DNS 服务器：%s"
+
+msgid "its router belongs to another project"
+msgstr "所连的路由器属于其他项目"
+
+msgid "on more than one router"
+msgstr "连接了多个路由器"
+
+msgid "external network"
+msgstr "外部网络"
+
+msgid "shared with other projects"
+msgstr "与其他项目共享"
+
+msgid "not supported by the network service"
+msgstr "网络服务不支持"
+
+msgid "no subnet"
+msgstr "没有子网"
+
+msgid "more than one subnet with DHCP for an IP version"
+msgstr "同一 IP 版本有多个启用 DHCP 的子网"
+
+msgid "no subnet with DHCP"
+msgstr "没有启用 DHCP 的子网"
+
+msgid "DHCPv6 stateful, without a metadata address"
+msgstr "有状态 DHCPv6，没有元数据地址"
+
+msgid "managed by a Kubernetes cluster"
+msgstr "由 Kubernetes 集群管理"
+
+msgid "no metadata address"
+msgstr "没有元数据地址"
+
+msgid "DNS Zone"
+msgid_plural "DNS Zones"
+msgstr[0] "DNS 区域"
+
+msgid "Attributes"
+msgstr "属性"
+
+msgid "Email"
+msgstr "邮箱"
+
+msgid "Masters"
+msgstr "主服务器"
+
+msgid "Pool ID"
+msgstr "池 ID"
+
+msgid "Visibility"
+msgstr "可见性"
+
+msgid "Serial"
+msgstr "序列号"
+
+msgid "Transferred At"
+msgstr "传送于"
+
+msgid "Primary"
+msgstr "主要"
+
+msgid "Secondary"
+msgstr "次要"
+
+msgid "All routers of the project"
+msgstr "本项目的所有路由器"
+
+msgid ""
+"A private zone is answered only in networks of this project. It cannot be"
+" changed later."
+msgstr "私有区域只在本项目的网络中应答。创建后不能更改。"
+
+msgid "Public"
+msgstr "公有"
+
+msgid "Private"
+msgstr "私有"
+
+msgid "Router"
+msgstr "路由器"
+
+msgid ""
+"Answer only in the networks behind this router. Zones for different "
+"routers can have the same name."
+msgstr "只在这个路由器后面的网络中应答。用于不同路由器的区域可以同名。"
+
+#, python-format
+msgid "The name of a private zone has to end with: %s"
+msgstr "私有区域的名称必须以下列后缀结尾：%s"
+
+msgid "Private, all routers of the project"
+msgstr "私有，本项目的所有路由器"
+
+#, python-format
+msgid "Private, router %s"
+msgstr "私有，路由器 %s"
+
+msgid "Create Zone"
+msgstr "创建区域"
+
+msgid "Zone name ending in '.'"
+msgstr "以“.”结尾的区域名称"
+
+msgid "Zone must end with '.'"
+msgstr "区域名称必须以“.”结尾"
+
+msgid "Email Address"
+msgstr "邮箱地址"
+
+msgid "Email address to contact the zone owner."
+msgstr "区域所有者的联系邮箱。"
+
+msgid "Email address must contain a single '@' character"
+msgstr "邮箱地址必须且只能包含一个“@”"
+
+msgid "Select the type of zone"
+msgstr "选择区域的类型"
+
+msgid "DNS master(s) for the Secondary zone."
+msgstr "次要区域的 DNS 主服务器。"
+
+msgid "Add Master"
+msgstr "添加主服务器"
+
+msgid "IP Address"
+msgstr "IP 地址"
+
+msgid "Key-value pairs for pool scheduling (e.g. pool_id, az)."
+msgstr "用于选择池的键值对（例如 pool_id、az）。"
+
+msgid "Add Attribute"
+msgstr "添加属性"
+
+msgid "Key"
+msgstr "键"
+
+msgid "Value"
+msgstr "值"
+
+#, python-format
+msgid "Zone %s was successfully created."
+msgstr "区域 %s 创建成功。"
+
+msgid "Creating Zone"
+msgstr "正在创建区域"
+
+#, python-format
+msgid "You are not allowed to delete zones: %s"
+msgstr "您没有权限删除区域：%s"
+
+msgid "Confirm Delete Zone"
+msgid_plural "Confirm Delete Zones"
+msgstr[0] "确认删除区域"
+
+#, python-format
+msgid "You have selected \"%s\". Deleted zone is not recoverable."
+msgid_plural "You have selected \"%s\". Deleted zones are not recoverable."
+msgstr[0] "您已选择“%s”。区域删除后无法恢复。"
+
+msgid "Delete Zone"
+msgid_plural "Delete Zones"
+msgstr[0] "删除区域"
+
+#, python-format
+msgid "Deleted Zone: %s."
+msgid_plural "Deleted Zones: %s."
+msgstr[0] "已删除区域：%s。"
+
+#, python-format
+msgid "Unable to delete Zone: %s."
+msgid_plural "Unable to delete Zones: %s."
+msgstr[0] "无法删除区域：%s。"
+
+msgid "Changing Networks"
+msgstr "正在更改网络"
+
+msgid "Update Zone"
+msgstr "更新区域"
+
+msgid "Zone was successfully updated."
+msgstr "区域更新成功。"
+
+msgid "Updating Zone"
+msgstr "正在更新区域"
+
